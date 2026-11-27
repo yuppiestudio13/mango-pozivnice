@@ -34,7 +34,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 #app{max-width:1100px;margin:0 auto;padding:16px 16px 60px}
 .demo{background:var(--sand);border-left:2px solid var(--gold);padding:10px 14px;font-size:.86rem;margin-bottom:14px}
 
-.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--line);margin-bottom:14px}
 .tabs button{background:none;border:0;padding:12px 4px;font-family:var(--serif);font-size:1.35rem;cursor:pointer;color:var(--stone);border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs button[aria-selected=true]{color:var(--green);border-bottom-color:var(--gold)}
 .tabs span{font-family:var(--sans);font-size:.72rem;vertical-align:middle;margin-left:4px;padding:2px 7px;border:1px solid var(--line);border-radius:20px;color:var(--stone)}
@@ -128,3 +128,14 @@ dialog{margin:auto}
 .uplata{font-size:.84rem;padding:8px 10px;background:#eef2ea;border-left:2px solid var(--green-3)}
 .uplata.ne{background:#fbf1ee;border-left-color:#9b3b2e}
 .uplata button{background:none;border:0;text-decoration:underline;cursor:pointer;font-size:.84rem;padding:0;margin-left:6px;color:var(--green)}
+
+/* utisci */
+#uView .hint{font-size:.88rem;color:var(--stone);margin:4px 0 12px}
+#uView .hint a{color:var(--green)}
+.u{background:var(--paper);border:1px solid var(--line);padding:14px;display:grid;gap:8px}
+.u.ceka{border-left:3px solid var(--gold)}
+.u-t{font-family:var(--serif);font-size:1.15rem;line-height:1.35;color:var(--green);white-space:pre-line}
+.u-m{font-size:.8rem;color:var(--stone)}
+.u-m b{color:var(--ink);font-weight:500}
+.u-a{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(max-width:599px){.tabs button{font-size:1.08rem}.tabs span{margin-left:2px;padding:1px 6px}}

@@ -730,3 +730,22 @@ header nav .dd-menu a.dd-all{margin-top:6px;border-top:1px solid rgba(201,171,11
 .obav{color:var(--gold)}
 .field.fali input,.field.fali textarea{border-color:#9b3b2e;background:#fbf1ee}
 .field.fali label{color:#9b3b2e}
+
+/* ---------- utisci: forma (utisak.html) i link ispod utisaka ---------- */
+.utisak-h{padding:56px 0 0;text-align:center}
+.utisak-h .lead{max-width:34em;margin:14px auto 0}
+.utisak-h .crumbs{justify-content:center;margin-bottom:18px}
+.utisak-s{padding-top:36px}
+.utisak-f{max-width:680px;margin:0 auto}
+.utisak-f .field label small{letter-spacing:.04em;text-transform:none;font-size:.78rem;margin-left:6px;color:var(--stone);opacity:.8}
+.utisak-f textarea{min-height:150px}
+.utisak-f .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.utisak-f .sagl{display:flex;gap:12px;align-items:flex-start;font-size:.9rem;color:var(--stone);margin:6px 0 26px;cursor:pointer}
+.utisak-f .sagl input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--green)}
+.utisak-f .btn{width:100%;text-align:center;border:0;cursor:pointer;font-family:inherit}
+@media(min-width:600px){.utisak-f .btn{width:auto}}
+.utisak-f .msg{font-size:.9rem;margin-top:14px;color:#9b3b2e}
+.utisak-f .msg a{color:inherit}
+.utisak-s .sent{max-width:680px;margin:0 auto}
+.testi .t-more{margin-top:34px;text-align:center;font-size:.9rem;color:var(--stone)}
+.testi .t-more a{color:var(--green);text-underline-offset:4px}

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Ms+Madi&family=Baloo+2&family=Pinyon+Script&family=Great+Vibes&family=Parisienne&family=Italianno&family=Allura&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="fontovi/fontovi.css">
-<link rel="stylesheet" href="stil.css?v=26">
+<link rel="stylesheet" href="stil.css?v=29">
 </head>
 <body>
 
@@ -269,12 +269,13 @@
   </div>
 </section>
 
-<!-- UTISCI: sekcija se sama prikaže čim dodate prvi utisak u listu UTISCI na dnu ove stranice -->
+<!-- UTISCI: sekcija se sama prikaže čim postoji prvi utisak (lista UTISCI na dnu ove stranice ili objavljen utisak iz baze, admin.html → Utisci) -->
 <section class="testi" id="utisci" hidden>
   <div class="wrap">
     <div class="eyebrow">Utisci</div>
-    <h2 class="h-lg" style="color:var(--green);margin-top:12px">Šta kažu <em>naši mladenci</em></h2>
+    <h2 class="h-lg" style="color:var(--green);margin-top:12px">Šta kažu <em>naši kupci</em></h2>
     <div class="t-list"></div>
+    <p class="t-more">Bili ste naš kupac? <a href="utisak.html">Ostavite i vi utisak</a></p>
   </div>
 </section>
 
@@ -328,23 +329,29 @@
         </form>
       </div>
       <div><h5>Pozivnice</h5><ul><li><a href="pozivnice-boarding-pass.html">Boarding pass i pasoš</a></li><li><a href="pozivnice-vencanja.html">Venčanja</a></li><li><a href="pozivnice-premium.html">Premium pozivnice</a></li><li><a href="pozivnice-rodjendani.html">Rođendani</a></li></ul></div>
-      <div><h5>Informacije</h5><ul><li><a href="radionica.html">Mango Radionica: napravite pozivnicu</a></li><li><a href="pecati.html">Voštani pečati</a></li><li><a href="koverte.html">Koverte</a></li><li><a href="stampa.html">Štampa vašeg dizajna</a></li><li><a href="#papir">Vrste papira</a></li><li><a href="#cene">Cenovnik</a></li><li><a href="kalkulator.html">Kalkulator cena</a></li><li><a href="#prica">Kako poručiti</a></li><li><a href="#pitanja">Česta pitanja</a></li></ul></div>
+      <div><h5>Informacije</h5><ul><li><a href="radionica.html">Mango Radionica: napravite pozivnicu</a></li><li><a href="pecati.html">Voštani pečati</a></li><li><a href="koverte.html">Koverte</a></li><li><a href="stampa.html">Štampa vašeg dizajna</a></li><li><a href="#papir">Vrste papira</a></li><li><a href="#cene">Cenovnik</a></li><li><a href="kalkulator.html">Kalkulator cena</a></li><li><a href="#prica">Kako poručiti</a></li><li><a href="#pitanja">Česta pitanja</a></li><li><a href="utisak.html">Ostavite utisak</a></li></ul></div>
       <div><h5>Kontakt</h5><ul><li><a href="https://www.instagram.com/mango.pozivnice/" target="_blank" rel="noopener">Instagram @mango.pozivnice</a></li><li><a href="https://www.facebook.com/people/mangopozivnice/100089547316737" target="_blank" rel="noopener">Facebook</a></li><li>Novi Sad</li><li>Dostava u celoj Srbiji</li></ul></div>
     </div>
     <div class="f-bot"><span>© 2026 Mango Pozivnice</span><span>Ana i Jovan · Novi Sad</span></div>
   </div>
 </footer>
 
+<script src="js/narudzbine.js?v=4"></script>
 <script>
 /* ===== UTISCI KLIJENATA =====
-   Dodajte novi utisak kao još jedan red u listi, na primer:
+   Utisci koje kupci ostave na utisak.html stižu u admin.html → Utisci; tamo klik na „Objavi” i pojave se ovde.
+   Ovde se mogu dodati i ručno, kao još jedan red u listi, na primer:
    { tekst:"Pozivnice su bile prelepe, svi gosti su ih komentarisali!", ime:"Milica i Stefan", povod:"Venčanje, jun 2026" },
-   Dok je lista prazna, sekcija se ne prikazuje na sajtu. */
+   Dok nema nijednog utiska, sekcija se ne prikazuje na sajtu. */
 const UTISCI = [
 ];
-(()=>{const sec=document.getElementById('utisci');if(!sec||!UTISCI.length)return;
+(async()=>{const sec=document.getElementById('utisci');if(!sec)return;
+let L=UTISCI.slice();
+try{if(window.BAZA&&BAZA.spremna()){const r=await fetch(BAZA.url+'/rest/v1/utisci?select=ime,povod,tekst&order=redosled.desc,napravljen.desc&limit=12',{headers:{apikey:BAZA.kljuc,Authorization:'Bearer '+BAZA.kljuc}});
+  if(r.ok)L=(await r.json()).concat(L);}}catch(e){}
+if(!L.length)return;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-sec.querySelector('.t-list').innerHTML=UTISCI.map(u=>`<figure class="t-card reveal"><blockquote>„${esc(u.tekst)}“</blockquote><figcaption><b>${esc(u.ime)}</b>${u.povod?`<span>${esc(u.povod)}</span>`:''}</figcaption></figure>`).join('');
+sec.querySelector('.t-list').innerHTML=L.map(u=>`<figure class="t-card"><blockquote>„${esc(u.tekst)}“</blockquote><figcaption><b>${esc(u.ime)}</b>${u.povod?`<span>${esc(u.povod)}</span>`:''}</figcaption></figure>`).join('');
 sec.hidden=false;})();
 const drawer=document.getElementById('drawer');
 (()=>{/* hero: imena i datumi na pozivnicama se smenjuju (pretapanje), karta po karta */

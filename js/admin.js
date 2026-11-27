@@ -23,7 +23,7 @@ const sigurno = u => /^(https?:\/\/|editor\.html)/i.test(u || "") ? u : null;
 
 // Posle prijave vrati u editor (samo editor.html na ovom sajtu, nikad tuđa adresa).
 const nazad = () => { const n = new URLSearchParams(location.search).get("nazad"); return n && /^editor\.html(?:[?#]|$)/.test(n) ? n : null; };
-let podesavanja = null;
+let podesavanja = null, utisci = [];
 let sb = null, demo = false, sve = [], vrsta = "stampa", filt = "aktivne", otvorena = null;
 function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2800); }
 
@@ -60,6 +60,7 @@ $("odjava").onclick = async () => { await sb.auth.signOut(); sve = []; prijava()
 async function pokazi() {
   $("prijava").hidden = true; $("app").hidden = false; $("odjava").hidden = demo;
   if (!demo) await ucitaj();
+  if (location.hash === "#utisci") { vrsta = "utisci"; document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x.dataset.v === "utisci")); }
   crtaj();
 }
 async function ucitaj() {
@@ -68,6 +69,8 @@ async function ucitaj() {
   sve = data;
   const p = await sb.from("podesavanja").select("*").eq("id", 1).maybeSingle();
   podesavanja = p.data || null;
+  const u = await sb.from("utisci").select("*").order("napravljen", { ascending: false }).limit(500);
+  utisci = u.error ? null : u.data;   // null = tabela još nije napravljena (baza/utisci.sql)
 }
 $("osvezi").onclick = async () => { if (!demo) await ucitaj(); crtaj(); toast("Spisak je osvežen."); };
 
@@ -76,6 +79,7 @@ document.querySelector(".tabs").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
   vrsta = b.dataset.v; otvorena = null;
   document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+  history.replaceState(null, "", vrsta === "utisci" ? "#utisci" : location.pathname + location.search);
   crtaj();
 };
 $("q").oninput = () => crtaj();
@@ -92,6 +96,9 @@ function vidljive() {
   return L;
 }
 function crtaj() {
+  $("nU").textContent = (utisci || []).filter(u => !u.odobren).length;
+  $("uView").hidden = vrsta !== "utisci"; $("oView").hidden = vrsta === "utisci"; $("sum").hidden = vrsta === "utisci";
+  if (vrsta === "utisci") return crtajUtiske();
   $("nS").textContent = sve.filter(o => o.vrsta === "stampa" && aktivna(o)).length;
   $("nE").textContent = sve.filter(o => o.vrsta === "e" && aktivna(o)).length;
   const V = sve.filter(o => o.vrsta === vrsta), n = s => V.filter(o => s.includes(o.status)).length;
@@ -262,6 +269,55 @@ $("list").addEventListener("change", async e => {
       : `Status: ${sn(o.vrsta, el.value)}.`);
   }
   if (el.dataset.a === "beleska" && await izmeni(o, { beleska: el.value.trim() || null })) toast("Beleška je sačuvana.");
+});
+
+/* ---------------- utisci kupaca (baza/utisci.sql) ---------------- */
+function crtajUtiske() {
+  if (utisci === null) { $("uList").innerHTML = ""; $("uEmpty").hidden = false; $("uEmpty").textContent = "Tabela za utiske još ne postoji: u Supabase → SQL Editor pokrenite baza/utisci.sql."; return; }
+  const L = [...utisci].sort((a, b) => (a.odobren - b.odobren) || (b.redosled - a.redosled) || b.napravljen.localeCompare(a.napravljen));
+  $("uEmpty").hidden = L.length > 0;
+  $("uList").innerHTML = L.map(u => `<li class="u ${u.odobren ? "" : "ceka"}" data-id="${u.id}">
+    <div class="u-a"><span class="pill ${u.odobren ? "poslato" : "nova"}">${u.odobren ? "Objavljen" : "Čeka odobrenje"}</span><span class="u-m">${pre(u.napravljen)}</span></div>
+    <div class="u-t">„${esc(u.tekst)}“</div>
+    <div class="u-m"><b>${esc(u.ime)}</b>${u.povod ? " · " + esc(u.povod) : ""}${u.email ? ` · <a href="mailto:${esc(u.email)}">${esc(u.email)}</a>` : ""}</div>
+    <div class="u-a">
+      ${u.odobren ? `<button class="ab ghost" data-u="sakrij">Skloni sa sajta</button><button class="ab ghost" data-u="gore" title="Prikaži prvi na sajtu">Stavi na prvo mesto</button>` : `<button class="ab solid" data-u="objavi">Objavi</button>`}
+      <button class="ab danger" data-u="obrisi">Obriši</button>
+    </div>
+  </li>`).join("");
+}
+async function izmeniUtisak(u, polja) {
+  const { data, error } = await sb.from("utisci").update(polja).eq("id", u.id).select().single();
+  if (error) { toast("Nije sačuvano: " + error.message); return false; }
+  Object.assign(u, data); return true;
+}
+$("uList").addEventListener("click", async e => {
+  const el = e.target.closest("[data-u]"), li = e.target.closest("li.u"); if (!el || !li || demo) return;
+  const u = utisci.find(x => x.id === li.dataset.id), a = el.dataset.u;
+  if (a === "objavi" && await izmeniUtisak(u, { odobren: true })) toast("Utisak je objavljen na početnoj strani.");
+  if (a === "sakrij" && await izmeniUtisak(u, { odobren: false })) toast("Utisak je sklonjen sa sajta.");
+  if (a === "gore" && await izmeniUtisak(u, { redosled: Math.max(0, ...utisci.map(x => x.redosled)) + 1 })) toast("Utisak je sada prvi na sajtu.");
+  if (a === "obrisi") {
+    if (el.dataset.sure !== "1") { el.dataset.sure = "1"; el.textContent = "Sigurno obrisati?"; setTimeout(() => { if (el.isConnected) { el.dataset.sure = ""; el.textContent = "Obriši"; } }, 4000); return; }
+    const { error } = await sb.from("utisci").delete().eq("id", u.id); if (error) return toast("Nije obrisano: " + error.message);
+    utisci = utisci.filter(x => x !== u); toast("Utisak je obrisan.");
+  }
+  crtaj();
+});
+$("uLink").onclick = async () => {
+  const url = new URL("utisak.html", location.href).href;
+  try { await navigator.clipboard.writeText(url); toast("Link je kopiran: pošaljite ga kupcu."); } catch { prompt("Link za kupce:", url); }
+};
+const utDlg = $("utDlg"), utForm = $("utForm");
+$("uDodaj").onclick = () => { if (utisci === null) return toast("Prvo pokrenite baza/utisci.sql u Supabase-u."); utForm.reset(); utDlg.showModal(); };
+utForm.addEventListener("submit", async e => {
+  if (e.submitter?.value !== "ok") return;
+  e.preventDefault();
+  const f = Object.fromEntries([...new FormData(utForm)].map(([k, v]) => [k, v.trim() || null]));
+  if (demo) { utDlg.close(); return toast("U primeru se ne čuva."); }
+  const { data, error } = await sb.from("utisci").insert({ ...f, saglasan: true, odobren: true }).select().single();
+  if (error) return toast("Nije sačuvano: " + error.message);
+  utisci.unshift(data); utDlg.close(); crtaj(); toast("Utisak je dodat i objavljen.");
 });
 
 /* ---------------- ručni unos ---------------- */

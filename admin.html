@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="js/admin.css?v=3">
+<link rel="stylesheet" href="js/admin.css?v=4">
 </head>
 <body>
 
@@ -38,7 +38,20 @@
   <nav class="tabs" role="tablist">
     <button role="tab" data-v="stampa" aria-selected="true">Štampane <span id="nS">0</span></button>
     <button role="tab" data-v="e" aria-selected="false">Elektronske <span id="nE">0</span></button>
+    <button role="tab" data-v="utisci" aria-selected="false">Utisci <span id="nU">0</span></button>
   </nav>
+
+  <section id="uView" hidden>
+    <p class="hint">Utisci koje kupci ostave na strani <a href="utisak.html" target="_blank" rel="noopener">Ostavite utisak</a> stižu ovde i na sajtu se ne vide dok ne kliknete <b>Objavi</b>. Utiske iz Instagram poruka unesite dugmetom <b>+ Dodaj utisak</b> (pitajte kupca da li se slaže).</p>
+    <div class="acts">
+      <button class="ab solid" id="uDodaj">+ Dodaj utisak</button>
+      <button class="ab ghost" id="uLink">Kopiraj link za kupce</button>
+    </div>
+    <ul class="list" id="uList"></ul>
+    <p class="empty" id="uEmpty" hidden>Još nema utisaka. Pošaljite kupcima link za utisak.</p>
+  </section>
+
+  <div id="oView">
 
   <section class="sum" id="sum"></section>
 
@@ -60,7 +73,25 @@
 
   <ul class="list" id="list"></ul>
   <p class="empty" id="empty" hidden>Nema porudžbina za ovaj izbor.</p>
+  </div>
 </main>
+
+<!-- ručni unos utiska (npr. iz Instagram poruke) -->
+<dialog id="utDlg">
+  <form id="utForm" method="dialog">
+    <h2>Novi utisak</h2>
+    <p class="hint">Prepišite utisak iz poruke. Objaviće se odmah na početnoj strani.</p>
+    <div class="grid">
+      <label class="full">Utisak<textarea name="tekst" rows="5" required minlength="10" maxlength="1200"></textarea></label>
+      <label>Potpis<input name="ime" required minlength="2" maxlength="80" placeholder="npr. Jelena i Marko"></label>
+      <label>Povod (nije obavezno)<input name="povod" maxlength="80" placeholder="npr. Venčanje, jun 2026"></label>
+    </div>
+    <div class="dlg-b">
+      <button class="ab ghost" value="cancel" formnovalidate>Odustani</button>
+      <button class="ab solid" value="ok">Sačuvaj i objavi</button>
+    </div>
+  </form>
+</dialog>
 
 <!-- ručni unos -->
 <dialog id="dlg">
@@ -114,6 +145,6 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="js/narudzbine.js?v=4"></script>
-<script src="js/admin.js?v=7"></script>
+<script src="js/admin.js?v=8"></script>
 </body>
 </html>

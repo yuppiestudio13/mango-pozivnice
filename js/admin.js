@@ -33,7 +33,13 @@ async function init() {
   await new Promise((ok, err) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"; s.onload = ok; s.onerror = err; document.head.append(s); })
     .catch(() => { document.body.insertAdjacentHTML("beforeend", "<p class='empty'>Nije moguće učitati vezu sa bazom. Proverite internet.</p>"); });
   sb = supabase.createClient(BAZA.url, BAZA.kljuc, { auth: { persistSession: true } });
-  const { data } = await sb.auth.getSession();
+  // Ako baza ne odgovara (npr. besplatni Supabase je pauziran posle 7 dana), javi umesto prazne strane.
+  const spora = setTimeout(() => {
+    if (!$("prijava").hidden || !$("app").hidden) return;
+    document.body.insertAdjacentHTML("beforeend", "<p class='empty'>Baza ne odgovara. Verovatno je Supabase projekat pauziran zbog neaktivnosti: na supabase.com otvorite projekat, kliknite „Restore project”, sačekajte par minuta i osvežite ovu stranu.</p>");
+  }, 8000);
+  const { data } = await sb.auth.getSession().catch(() => ({ data: {} }));
+  clearTimeout(spora);
   if (data.session && nazad()) { location.href = nazad(); return; }
   if (data.session) pokazi(); else prijava();
 }

@@ -16,7 +16,7 @@
   const STARO = { krstenja: "rodjendani", punoletstva: "rodjendani/punoletstva" };
   const STRANA = { vencanja: "pozivnice-vencanja.html", boarding: "pozivnice-boarding-pass.html", krstenja: "pozivnice-krstenja.html", rodjendani: "pozivnice-rodjendani.html", punoletstva: "pozivnice-punoletstva.html" };
   /* Stil šablona za venčanja (podfilteri ispod „Venčanja”); jedan šablon može biti u više grupa. */
-  const STILOVI = [["cvetni", "Cvetni"], ["minimal", "Minimalistički"], ["monogram", "Monogram"], ["datum", "Save the date"], ["cirilica", "Ćirilica"]];
+  const STILOVI = [["moderni", "Moderni"], ["cvetni", "Cvetni"], ["minimal", "Minimalistički"], ["monogram", "Monogram"], ["datum", "Save the date"], ["cirilica", "Ćirilica"]];
   const PODFILTERI = {
     vencanja: [["", "Svi stilovi"], ...STILOVI],
     rodjendani: [["", "Svi"], ["decji", "Dečiji"], ["punoletstva", "Punoletstva"]],
@@ -72,13 +72,17 @@
     "mg-monogram-braon": "minimal monogram",
     "mg-botanicki-tus": "minimal",
     "mg-plavi-akvarel": "minimal",
-    "mg-pastelni": "minimal datum"
+    "mg-pastelni": "minimal datum",
+    "mg-art-deco": "moderni", "mg-mermer-zlato": "moderni", "mg-luk-monogram": "moderni minimal monogram",
+    "mg-inicijali-cvet": "moderni monogram", "mg-monogram-jw": "moderni minimal monogram", "mg-zeleni-monogram": "moderni monogram",
+    "mg-tipografija": "moderni minimal", "mg-linijske-grancice": "moderni minimal", "mg-luk-inicijali": "moderni monogram"
   };
   /* Oznaka „Novo” (šabloni dodati 8. 11. 2026); skinuti kad prestanu da budu novi. */
   const NOVO = new Set(["mr-veseli-drugari", "mr-zeka-baloni", "mr-jednorog-cvece", "mr-dino-akvarel", "mr-jednorog-livada", "mr-pastelna-duga", "mr-flamingosi", "mr-jednorog-oblaci", "mr-sarena-duga", "mr-roze-duga",
     "mr-baloni-patkice", "mr-dino-lisce", "mr-dino-dzungla", "mr-mali-dino", "mr-dino-druzina", "mr-jednorog-duga", "mr-jednorog-lavanda", "mr-zivotinje-zurka", "mr-boho-lisica", "mr-medo-torta", "mr-balon-vazduh",
     "mg-sukulenti", "mg-sukulenti-datum", "mg-plavo-cvece", "mg-heksagon-datum", "mg-lisce-akvarel", "mg-plavi-akvarel",
-    "mg-breskva", "mg-pastelni", "mg-terakota-datum", "mg-terakota-traka", "mg-zlatno-datum", "mg-zlatno-cvece"]);
+    "mg-breskva", "mg-pastelni", "mg-terakota-datum", "mg-terakota-traka", "mg-zlatno-datum", "mg-zlatno-cvece",
+    "mg-art-deco", "mg-mermer-zlato", "mg-luk-monogram", "mg-inicijali-cvet", "mg-monogram-jw", "mg-zeleni-monogram", "mg-tipografija", "mg-linijske-grancice", "mg-luk-inicijali"]);
   const FONT = Object.fromEntries(FONTOVI.map(([n, c, cy, w, i, own]) => [n, { own: !!own, w: w.split(",").map(Number), i: i ? i.split(",").map(Number) : [] }]));
   const grid = document.getElementById("gGrid"), filt = document.getElementById("gFilter"), empty = document.getElementById("gEmpty");
 

@@ -75,14 +75,16 @@
     "mg-pastelni": "minimal datum",
     "mg-art-deco": "moderni", "mg-mermer-zlato": "moderni", "mg-luk-monogram": "moderni minimal monogram",
     "mg-inicijali-cvet": "moderni monogram", "mg-monogram-jw": "moderni minimal monogram", "mg-zeleni-monogram": "moderni monogram",
-    "mg-tipografija": "moderni minimal", "mg-linijske-grancice": "moderni minimal", "mg-luk-inicijali": "moderni monogram"
+    "mg-tipografija": "moderni minimal", "mg-linijske-grancice": "moderni minimal", "mg-luk-inicijali": "moderni monogram",
+    "mg-linijski-luk": "moderni minimal monogram", "mg-luk-gravura": "moderni", "mg-masline": "moderni cvetni"
   };
   /* Oznaka „Novo” (šabloni dodati 8. 11. 2026); skinuti kad prestanu da budu novi. */
   const NOVO = new Set(["mr-veseli-drugari", "mr-zeka-baloni", "mr-jednorog-cvece", "mr-dino-akvarel", "mr-jednorog-livada", "mr-pastelna-duga", "mr-flamingosi", "mr-jednorog-oblaci", "mr-sarena-duga", "mr-roze-duga",
     "mr-baloni-patkice", "mr-dino-lisce", "mr-dino-dzungla", "mr-mali-dino", "mr-dino-druzina", "mr-jednorog-duga", "mr-jednorog-lavanda", "mr-zivotinje-zurka", "mr-boho-lisica", "mr-medo-torta", "mr-balon-vazduh",
     "mg-sukulenti", "mg-sukulenti-datum", "mg-plavo-cvece", "mg-heksagon-datum", "mg-lisce-akvarel", "mg-plavi-akvarel",
     "mg-breskva", "mg-pastelni", "mg-terakota-datum", "mg-terakota-traka", "mg-zlatno-datum", "mg-zlatno-cvece",
-    "mg-art-deco", "mg-mermer-zlato", "mg-luk-monogram", "mg-inicijali-cvet", "mg-monogram-jw", "mg-zeleni-monogram", "mg-tipografija", "mg-linijske-grancice", "mg-luk-inicijali"]);
+    "mg-art-deco", "mg-mermer-zlato", "mg-luk-monogram", "mg-inicijali-cvet", "mg-monogram-jw", "mg-zeleni-monogram", "mg-tipografija", "mg-linijske-grancice", "mg-luk-inicijali",
+    "mg-linijski-luk", "mg-luk-gravura", "mg-masline"]);
   const FONT = Object.fromEntries(FONTOVI.map(([n, c, cy, w, i, own]) => [n, { own: !!own, w: w.split(",").map(Number), i: i ? i.split(",").map(Number) : [] }]));
   const grid = document.getElementById("gGrid"), filt = document.getElementById("gFilter"), empty = document.getElementById("gEmpty");
 

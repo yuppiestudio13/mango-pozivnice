@@ -76,16 +76,26 @@
       <text x="${cx}" y="${y0 + 32}" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="25" fill="${tx}">Jelena &amp; Marko</text>
       <text x="${cx}" y="${y0 + 52}" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="10.5" letter-spacing="2" fill="#8d7f72">20 · 06 · 2027</text></g>`;
     let vb, body;
-    if (oblik === "kl" || oblik === "kp" || oblik === "kr") {
-      const kr = oblik === "kr"; if (kr) oblik = "kl";
+    if (oblik === "kr") {   // ravan preklop 13 × 17 (2 px = 1 mm): trapez dubine 34 mm, bez šavova na poleđini
+      const W = 340, H = 260, R = rect(W, H);
+      const FL = "M0 0 L340 0 L299 63 Q296 68 290 68 L50 68 Q44 68 41 63 Z";
+      const FLO = "M0 0 L340 0 L299 -63 Q296 -68 290 -68 L50 -68 Q44 -68 41 -63 Z";
+      if (pogled === "z") {
+        vb = "-14 -14 368 294";
+        body = senka(R) + `<path d="${R}" ${T}/>` + svetlo(R) +
+          ivica(FL) + `<path d="${FL}" ${T}/>` + svetlo(FL) + `<path d="M2 1 L${W - 2} 1" stroke="#000" stroke-opacity=".12"/>`;
+      } else {
+        vb = "-14 -118 368 398";
+        body = `<g filter="url(#${id}s)"><path d="${FLO}" fill="${c}"/><path d="${R}" fill="${c}"/></g>` +
+          `<path d="${FLO}" ${T}/><path d="${FLO}" fill="#000" opacity=".12"/>` +
+          poz(40, -104, 260, 250, 170, -70) +
+          ivica(R) + `<path d="${R}" ${T}/>` + svetlo(R) + `<path d="M2 .8 L${W - 2} .8" stroke="#fff" stroke-opacity=".25"/>`;
+      }
+    } else if (oblik === "kl" || oblik === "kp") {
       const W = oblik === "kl" ? 340 : 260, H = 260, m = W / 2;
       const kx = oblik === "kl" ? 33 : 23, ky = oblik === "kl" ? 146 : 156, vy = oblik === "kl" ? 181 : 190;
-      let FL = `M0 0 L${W} 0 L${m + kx} ${ky} Q${m} ${vy} ${m - kx} ${ky} Z`;
-      let FLO = `M0 0 L${W} 0 L${m + kx} ${-ky} Q${m} ${-vy} ${m - kx} ${-ky} Z`;
-      if (kr) {   // ravan preklop: trapez dubine 34 mm (68 px), kose strane, blago zaobljeni uglovi
-        FL = "M0 0 L340 0 L297 65 Q295 68 291 68 L49 68 Q45 68 43 65 Z";
-        FLO = "M0 0 L340 0 L297 -65 Q295 -68 291 -68 L49 -68 Q45 -68 43 -65 Z";
-      }
+      const FL = `M0 0 L${W} 0 L${m + kx} ${ky} Q${m} ${vy} ${m - kx} ${ky} Z`;
+      const FLO = `M0 0 L${W} 0 L${m + kx} ${-ky} Q${m} ${-vy} ${m - kx} ${-ky} Z`;
       const ay = oblik === "kl" ? 128 : 138;
       const SEAM = `M4 256 L${m} ${ay} L${W - 4} 256`;
       if (pogled === "z") {
@@ -94,11 +104,11 @@
           ivica(FL) + `<path d="${FL}" ${T}/>` + svetlo(FL) + `<path d="M2 1 L${W - 2} 1" stroke="#000" stroke-opacity=".12"/>`;
       } else {
         const FR = `M0 0 L${m - 20} ${oblik === "kl" ? 112 : 104} Q${m} ${oblik === "kl" ? 127 : 116} ${m + 20} ${oblik === "kl" ? 112 : 104} L${W} 0 L${W} ${H} L0 ${H} Z`;
-        vb = kr ? "-14 -110 368 404" : `-14 ${-vy - 14} ${W + 28} ${H + vy + 34}`;
+        vb = `-14 ${-vy - 14} ${W + 28} ${H + vy + 34}`;
         body = `<g filter="url(#${id}s)"><path d="${FLO}" fill="${c}"/><path d="${rect(W, H)}" fill="${c}"/></g>` +
           `<path d="${FLO}" ${T}/><path d="${rect(W, H)}" ${T}/><path d="${FLO}" fill="#000" opacity=".10"/><path d="${rect(W, H)}" fill="#000" opacity=".22"/>` +
           `<path d="M2 0 L${W - 2} 0" stroke="#000" stroke-opacity=".25"/>` +
-          poz(oblik === "kl" ? 18 : 12, kr ? -38 : -70, W - (oblik === "kl" ? 36 : 24), kr ? 290 : 320, m, kr ? -2 : -34) +
+          poz(oblik === "kl" ? 18 : 12, -70, W - (oblik === "kl" ? 36 : 24), 320, m, -34) +
           ivica(FR) + `<path d="${FR}" ${T}/>` + svetlo(FR) +
           `<path d="M4 256 L${m} ${oblik === "kl" ? 127 : 117} L${W - 4} 256" fill="none" stroke="#000" stroke-opacity=".2" stroke-width=".8"/>`;
       }

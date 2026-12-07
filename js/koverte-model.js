@@ -5,10 +5,13 @@
 (function () {
   const TEX = {
     filc: { src: "slike/koverte/filc-tekstura.jpg?v=1", w: 240, h: 85 },
-    art: { src: "slike/koverte/artelibris-tekstura.jpg?v=1", w: 412, h: 262 }
+    art: { src: "slike/koverte/artelibris-tekstura.jpg?v=1", w: 412, h: 262 },
+    plis: { src: "slike/koverte/plis-tekstura.jpg?v=1", w: 360, h: 280 }
   };
 
-  // [naziv za kupca, hex]
+  // [naziv za kupca, hex, (šifra kod dobavljača)]
+  // Pliš: boje sa naše fotografije palete dobavljača (Ecume 24 nemamo); tamne su posvetljene jer ih je blic „pojeo”,
+  // a Ocean 50 i Forest 125 su uzete sa naših fotografija gotovih plišanih koverti.
   const GRUPE = [
     { id: "dali", papir: "Dalí", opis: "filcana, hrapava površina · 200 g", tex: "filc", boje: [
       ["Bordo", "#80343d"], ["Crvena", "#aa2e3d"], ["Teget", "#30374f"], ["Crna", "#2f2c2b"],
@@ -22,7 +25,19 @@
       ["Svetlo roze", "#e3c1d1"], ["Roze", "#d992b5"], ["Crvena", "#d74854"], ["Trešnja", "#ce2e36"],
       ["Ljubičasta", "#91649c"], ["Svetloplava", "#aacfe2"], ["Nebo plava", "#3db1d8"], ["Azurna", "#019dd4"],
       ["Plava", "#275ca0"], ["Grašak zelena", "#9dbc5d"], ["Zelena", "#7aaf43"], ["Maslinasta", "#63702c"],
-      ["Biserno siva", "#d1d8dc"], ["Svetlo siva", "#b0afab"], ["Gvozdeno siva", "#586068"], ["Crna", "#2d2d2d"]] }
+      ["Biserno siva", "#d1d8dc"], ["Svetlo siva", "#b0afab"], ["Gvozdeno siva", "#586068"], ["Crna", "#2d2d2d"]] },
+    { id: "plis", papir: "Pliš", opis: "somotska, meka površina · samo klasična 13 × 17 cm, 120 din", tex: "plis", plis: true, boje: [
+      ["Bela", "#fffce9", "Fidji 115"], ["Krem bela", "#f8efe3", "Neige 08"], ["Vanila", "#fee8bc", "Mangue 43"], ["Lan", "#d6c5a3", "Asperge 34"],
+      ["Breskva", "#efc594", "Coquillage 23"], ["Puder roze", "#fcd5c4", "Azalée 72"], ["Stara roze", "#ce8767", "Pink 31"], ["Koral", "#e9674e", "Corail 47"],
+      ["Lila", "#bb9db5", "Mauve 53"], ["Ljubičasta", "#582d71", "Pervenche 55"], ["Malina", "#a01c36", "Fushia 51"], ["Crvena", "#c21d22", "Pivoine 48"],
+      ["Tamnocrvena", "#9c1a1d", "Tomate 16"], ["Cigla crvena", "#ad2e1c", "Chine 10"], ["Šljiva", "#6e1519", "Prune 49"], ["Bordo", "#5a1219", "Bordeaux"],
+      ["Limun žuta", "#fcd61c", "Lemon 161"], ["Šafran", "#e5af48", "Safran 39"], ["Pesak", "#dbb068", "Dune 02"], ["Narandžasta", "#ef5a14", "Orange 163"],
+      ["Karamel", "#ab692a", "Antilope 06"], ["Konjak", "#ab5116", "Chamois 04"], ["Rđa", "#86301a", "Rouille 05"], ["Tamnobraon", "#572113", "Moka 15"],
+      ["Bež", "#bda588", "Platine 27"], ["Lešnik", "#a6865d", "Uranus 154"], ["Sivobež", "#88785c", "Taupe 09"], ["Golublje siva", "#a29080", "Nuage 41"],
+      ["Antracit", "#5f5a55", "Anthracite 35"], ["Crna", "#262426", "Charbon 14"], ["Nebo plava", "#70b8e2", "Bora Bora 159"], ["Lavanda plava", "#7d9ccf", "160"],
+      ["Plavosiva", "#76858f", "Aquarius 12"], ["Grafit", "#43505f", "Polaire 20"], ["Kraljevsko plava", "#163596", "Ocean 50"], ["Indigo", "#1a1f78", "Iris 127"],
+      ["Teget", "#1e1e41", "Navy 151"], ["Tamni teget", "#272c4b", "Marine 13"], ["Maslinasta", "#b4a062", "Toundra 90"], ["Avokado", "#506c49", "Avocat 11"],
+      ["Smaragdno zelena", "#2e6a48", "Forest 125"]] }
   ];
 
   const OBLICI = {
@@ -31,9 +46,11 @@
     kv: { ime: "Kvadratna 15 × 15 cm, na vađenje", kratko: "Na vađenje 15 × 15", opis: "džep bez preklopa, polukružni izrez za prst" }
   };
   // koja koverta iz cenovnika ima koji oblik
-  const IZ_CENOVNIKA = { kov13: "kl", kov15: "kp", kov15v: "kv" };
+  const IZ_CENOVNIKA = { kov13: "kl", kov15: "kp", kov15v: "kv", kovplis: "kl" };
+  // plišana koverta bira samo pliš, obične sve ostale papire
+  const grupeZa = kov => GRUPE.filter(g => !!g.plis === (kov === "kovplis"));
 
-  const naziv = (g, b) => `${b[0]} (${g.papir}, ${g.opis.split("· ")[1]})`;
+  const naziv = (g, b) => `${b[0]} (${g.papir}, ${b[2] || g.opis.split("· ")[1]})`;
   const sve = [];
   GRUPE.forEach(g => g.boje.forEach(b => sve.push({ g, ime: b[0], hex: b[1], naziv: naziv(g, b) })));
   const nadji = n => sve.find(x => x.naziv === n) || null;
@@ -94,11 +111,11 @@
   }
 
   // kružići boja po grupama; izabrani = naziv boje (ili null)
-  function kruzici(izabrani) {
-    return GRUPE.map(g => `<div class="km-grupa"><div class="km-gl"><b>${g.papir}</b> ${g.opis}</div><div class="km-boje">` +
-      g.boje.map(b => { const n = naziv(g, b); return `<button type="button" class="km-b${n === izabrani ? " on" : ""}" data-km="${n}" title="${b[0]}" aria-label="${n}" aria-pressed="${n === izabrani}" style="--b:${b[1]};background-image:url(${TEX[g.tex].src})"></button>`; }).join("") +
+  function kruzici(izabrani, grupe = GRUPE) {
+    return grupe.map(g => `<div class="km-grupa"><div class="km-gl"><b>${g.papir}</b> ${g.opis}</div><div class="km-boje">` +
+      g.boje.map(b => { const n = naziv(g, b); return `<button type="button" class="km-b${n === izabrani ? " on" : ""}" data-km="${n}" title="${b[0]}${b[2] ? " · " + b[2] : ""}" aria-label="${n}" aria-pressed="${n === izabrani}" style="--b:${b[1]};background-image:url(${TEX[g.tex].src})"></button>`; }).join("") +
       `</div></div>`).join("");
   }
 
-  window.KovModel = { GRUPE, OBLICI, IZ_CENOVNIKA, sve, nadji, svg, kruzici, svetla };
+  window.KovModel = { GRUPE, OBLICI, IZ_CENOVNIKA, grupeZa, sve, nadji, svg, kruzici, svetla };
 })();

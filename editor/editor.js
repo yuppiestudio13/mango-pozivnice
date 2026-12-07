@@ -652,14 +652,14 @@ function renderCfg() {
   $("cKov").innerHTML = ch("radio", "ckov", "", !pr.kov, "Bez koverte", "", "") +
     kovs.map(id => { const K = dodatak(id); return ch("radio", "ckov", id, pr.kov === id, K.name, K.note, perKom(K.price)); }).join("");
   $("cKovColorF").hidden = !pr.kov || pasos;
-  // obične koverte: izbor boje iz modela (js/koverte-model.js); plišane i štampane: boja se upisuje
+  // obične i plišane koverte: izbor boje iz modela (js/koverte-model.js); štampane: boja se upisuje
   const kOb = window.KovModel && KovModel.IZ_CENOVNIKA[pr.kov];
   $("cKovPick").hidden = !kOb; $("cKovTxt").hidden = !!kOb;
   if (kOb && !pasos) {
     const B = KovModel.nadji(pr.kb);
-    $("cKovBoje").innerHTML = KovModel.kruzici(B && B.naziv);
+    $("cKovBoje").innerHTML = KovModel.kruzici(B && B.naziv, KovModel.grupeZa(pr.kov));
     $("cKovIme").textContent = B ? B.naziv : pr.kb.trim() || "izaberite boju";
-    $("cKovPrev").innerHTML = KovModel.svg(kOb, "z", B || KovModel.sve.find(x => x.g.id === "dali" && x.ime === "Krem"));
+    $("cKovPrev").innerHTML = KovModel.svg(kOb, "z", B || KovModel.sve.find(x => pr.kov === "kovplis" ? x.g.id === "plis" && x.ime === "Kraljevsko plava" : x.g.id === "dali" && x.ime === "Krem"));
     $("cKovPrev").classList.toggle("bez", !B);
   }
   if (document.activeElement !== $("cKovColor")) $("cKovColor").value = pr.kb;
@@ -767,7 +767,7 @@ $("cfg").addEventListener("change", e => {
   const t = e.target;
   if (t.name === "cpap" && !isPasos() && pr.st !== "fol") pr.pap = t.value;
   else if (t.name === "cst") return setStampa(t.value);
-  else if (t.name === "ckov") { pr.kov = t.value; if (pr.kov) pr.ex = pr.ex.filter(x => !dodatak(x)?.bezKov); if (window.KovModel && !KovModel.IZ_CENOVNIKA[pr.kov] && KovModel.nadji(pr.kb)) pr.kb = ""; }   // koverta isključuje paus omot
+  else if (t.name === "ckov") { pr.kov = t.value; if (pr.kov) pr.ex = pr.ex.filter(x => !dodatak(x)?.bezKov); if (window.KovModel) { const B = KovModel.nadji(pr.kb); if (B && (!KovModel.IZ_CENOVNIKA[pr.kov] || !KovModel.grupeZa(pr.kov).includes(B.g))) pr.kb = ""; } }   // koverta isključuje paus omot
   else if (t.name === "cex") {
     pr.ex = pr.ex.filter(x => x !== t.value);
     if (t.checked) pr.ex.push(t.value);

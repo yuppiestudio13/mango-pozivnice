@@ -24,7 +24,7 @@ window.CENOVNIK = {
     { id: "dvo",    name: "Dvostrana štampa",       note: "+20 din, uz foliotisak +30 din", price: 20 },
     { id: "mat",    name: "Dodatna mat štampa",     note: "samo na 350g papiru", price: 20, papir: "350" },
     { id: "kov13",  name: "Koverta 13 × 17 cm",     note: "za format 12,5 × 16,5, boja po želji", price: 40, group: "kov" },
-    { id: "kovplis", name: "Plišana koverta 13 × 17 cm", note: "somotska, zelena ili kraljevsko plava", price: 120, group: "kov" },
+    { id: "kovplis", name: "Plišana koverta 13 × 17 cm", note: "somotska, 41 boja", price: 120, group: "kov" },
     { id: "kovstamp", name: "Štampana koverta 13 × 17 cm", note: "sa šarom, npr. tačkice (koverta 40 + štampa 50 din)", price: 90, group: "kov" },
     { id: "kov15",  name: "Koverta 15 × 15 cm",     note: "standardno pismo, boja po želji", price: 50, group: "kov" },
     { id: "kov15v", name: "Koverta 15 × 15 cm, na vađenje", note: "pozivnica se izvlači, boja po želji", price: 50, group: "kov" },

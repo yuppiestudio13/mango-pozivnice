@@ -35,6 +35,7 @@
   font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--green);transition:opacity .35s,transform .35s}
 .g-draft{position:absolute;top:0;right:0;z-index:2;padding:5px 10px 4px;background:var(--green);color:var(--ivory);font-size:.54rem;letter-spacing:.2em;text-transform:uppercase}
 .g-draft.g-novo{background:var(--gold);color:var(--green)}
+.g-draft.g-naj{background:var(--green);color:var(--gold-2,#e7d6a6)}
 .g-card:hover .g-paper,.g-card:focus-visible .g-paper{transform:translateY(-6px);box-shadow:0 1px 2px rgba(40,32,18,.08),0 34px 46px -24px rgba(40,32,18,.55)}
 .g-card:hover .g-go,.g-card:focus-visible .g-go{opacity:1;transform:translate(-50%,0)}
 .g-card:hover .g-desk::before,.g-card:hover .g-desk::after{opacity:1}

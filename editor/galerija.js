@@ -85,6 +85,8 @@
     "mg-breskva", "mg-pastelni", "mg-terakota-datum", "mg-terakota-traka", "mg-zlatno-datum", "mg-zlatno-cvece",
     "mg-art-deco", "mg-mermer-zlato", "mg-luk-monogram", "mg-inicijali-cvet", "mg-monogram-jw", "mg-zeleni-monogram", "mg-tipografija", "mg-linijske-grancice", "mg-luk-inicijali",
     "mg-linijski-luk", "mg-luk-gravura", "mg-masline"]);
+  /* Najprodavanije: prve u Radionici (u svakoj kartici), sa oznakom „Najprodavanije”. Redosled ovde = redosled na sajtu. */
+  const NAJ = ["boarding-roza", "marija1", "milica-nov-1-crveno"];
   const FONT = Object.fromEntries(FONTOVI.map(([n, c, cy, w, i, own]) => [n, { own: !!own, w: w.split(",").map(Number), i: i ? i.split(",").map(Number) : [] }]));
   const grid = document.getElementById("gGrid"), filt = document.getElementById("gFilter"), empty = document.getElementById("gEmpty");
 
@@ -120,7 +122,7 @@
     a.dataset.grupe = (t.grupe || []).join(" ");
     const gr = t.grupe || [];
     a.dataset.stil = [STIL[t.id] || "", ...gr, gr.includes("rodjendani") && !gr.includes("punoletstva") ? "decji" : ""].join(" ").trim();
-    a.innerHTML = `<div class="g-desk">${saved(t.id) ? '<span class="g-draft">Vaš nacrt</span>' : NOVO.has(t.id) ? '<span class="g-draft g-novo">Novo</span>' : ""}<div class="g-paper" style="aspect-ratio:${w}/${h}"><div class="g-stage" style="width:${w}px;height:${h}px"><img src="${esc(t.strane[0].mini || t.pozadina)}" alt="" loading="lazy">${foto}${art}<div class="g-layers"></div></div></div><span class="g-go">Personalizuj ✦</span></div>
+    a.innerHTML = `<div class="g-desk">${saved(t.id) ? '<span class="g-draft">Vaš nacrt</span>' : NAJ.includes(t.id) ? '<span class="g-draft g-naj">Najprodavanije</span>' : NOVO.has(t.id) ? '<span class="g-draft g-novo">Novo</span>' : ""}<div class="g-paper" style="aspect-ratio:${w}/${h}"><div class="g-stage" style="width:${w}px;height:${h}px"><img src="${esc(t.strane[0].mini || t.pozadina)}" alt="" loading="lazy">${foto}${art}<div class="g-layers"></div></div></div><span class="g-go">Personalizuj ✦</span></div>
       <div class="g-meta"><h3>${esc(t.naziv)}</h3><span>${esc(t.kategorija)} · ${dims}${t.papir ? " · " + esc(t.papir) + (fo ? " + foliotisak" : "") : ""}</span></div>`;
     const lay = a.querySelector(".g-layers");
     for (const L of t.polja) {
@@ -141,7 +143,8 @@
     return a;
   }
 
-  const cards = SABLONI.map(card);
+  const rang = t => { const i = NAJ.indexOf(t.id); return i < 0 ? NAJ.length : i; };
+  const cards = SABLONI.map((t, i) => [t, i]).sort((a, b) => rang(a[0]) - rang(b[0]) || a[1] - b[1]).map(([t]) => card(t));
   grid.append(...cards);
 
   const uGrupi = (c, g) => g === "sve" || c.dataset.grupe.split(" ").some(x => (U_KARTICI[g] || [g]).includes(x));

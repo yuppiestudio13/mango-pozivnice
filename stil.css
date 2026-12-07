@@ -205,23 +205,67 @@ section{padding:130px 0}
 .prod span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
 
 /* ---------- seals ---------- */
-.seals{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}
-@media(max-width:1000px){.seals{grid-template-columns:repeat(4,1fr)}}
+.seals{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.seals{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){.seal-c span{letter-spacing:.12em;font-size:.64rem}}
 .seal-c{text-align:center}
 .seal-c .ph{aspect-ratio:1;border-radius:50%;box-shadow:0 14px 30px -14px rgba(10,20,14,.5)}
 .seal-c:hover img{transform:scale(1.08)}
 .seal-c span{display:block;margin-top:14px;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--stone)}
 
 /* ---------- story ---------- */
-.story{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
-@media(max-width:900px){.story{grid-template-columns:1fr;gap:56px}}
-.flatlay{aspect-ratio:4/5;max-height:720px;width:100%}
-.story blockquote{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,2.8vw,2.3rem);line-height:1.25;color:var(--green);margin:20px 0 26px}
-.steps{margin-top:48px;border-top:1px solid var(--line)}
-.step{display:grid;grid-template-columns:70px 1fr;padding:22px 0;border-bottom:1px solid var(--line)}
-.step b{font-family:var(--serif);font-weight:300;font-size:2rem;color:var(--gold);line-height:1}
-.step h4{font-family:var(--serif);font-weight:500;font-size:1.3rem;color:var(--green)}
-.step p{font-size:.92rem;color:var(--stone)}
+/* Naša priča + Kako poručiti (#prica, koraci #kako) */
+.np-tekst{max-width:760px;margin:0 auto 74px;text-align:center}
+.np-tekst::before{content:"✦";display:block;margin-bottom:24px;color:var(--gold-2);font-size:.8rem}
+.np-tekst blockquote{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1.2;color:var(--green);margin:20px 0 0;text-wrap:balance}
+.np-tekst p{font-size:1.05rem;font-weight:300;line-height:1.75;color:#5d5a51;max-width:34em;margin:0 auto;text-wrap:balance}
+.potpis{display:flex;align-items:center;justify-content:center;gap:18px;margin:16px 0 26px}
+.potpis i{flex:0 0 46px;height:1px;background:var(--gold-3)}
+.potpis b{font-family:"Ms Madi",cursive;font-weight:400;font-size:2.4rem;line-height:1.1;color:var(--gold)}
+#kako{scroll-margin-top:130px}
+.crop.tl{top:16px;left:16px;border-top-width:1px;border-left-width:1px}
+.crop.tr{top:16px;right:16px;border-top-width:1px;border-right-width:1px}
+.crop.bl{bottom:16px;left:16px;border-bottom-width:1px;border-left-width:1px}
+.crop.br{bottom:16px;right:16px;border-bottom-width:1px;border-right-width:1px}
+.put{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+.put::before{content:"";position:absolute;left:12.5%;right:12.5%;top:13px;height:1px;background:var(--gold-3)}
+.kor{position:relative;text-align:center}
+.kor .tacka{position:relative;z-index:1;width:27px;height:27px;margin:0 auto 22px;border:1px solid var(--gold-2);border-radius:50%;background:var(--ivory);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.66rem}
+.kor .ph{aspect-ratio:4/5;margin-bottom:22px}
+.kor .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.kor:hover .ph img{transform:scale(1.04)}
+.kor .crop{position:absolute;z-index:1;width:18px;height:18px;border:0 solid rgba(253,251,246,.9)}
+.kor b{display:block;font-family:var(--serif);font-weight:400;font-size:1rem;letter-spacing:.22em;color:var(--gold)}
+.kor h3{font-family:var(--serif);font-weight:500;font-size:1.35rem;line-height:1.2;color:var(--green);margin:4px 0 8px}
+.kor p{font-size:.9rem;line-height:1.6;color:#6b685f;max-width:22em;margin:0 auto}
+.kor p a{color:var(--green);border-bottom:1px solid var(--gold-2)}
+.oblak{position:absolute;z-index:1;left:9%;bottom:9%;max-width:80%;background:var(--paper);color:var(--ink);font-size:.76rem;line-height:1.35;padding:9px 13px;border-radius:16px 16px 16px 4px;box-shadow:0 8px 20px -10px rgba(0,0,0,.45);text-align:left}
+.etiketa{position:absolute;z-index:1;left:12px;top:12px;background:var(--paper);color:var(--green);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;padding:6px 10px}
+.kako-cta{margin-top:62px;text-align:center}
+.kako-cta .ili{display:block;margin-top:18px;font-size:.9rem;color:var(--stone)}
+.kako-cta .ili a{color:var(--green);border-bottom:1px solid var(--gold-2);padding-bottom:1px}
+.kako-cta .gratis{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:10px 18px;border:1px solid var(--line);font-size:.78rem;letter-spacing:.03em;color:var(--green)}
+.kako-cta .gratis::before{content:"✦";color:var(--gold);font-size:.72rem}
+@media(max-width:900px){
+  .np-tekst{margin-bottom:40px}
+  .np-tekst p{font-size:.98rem}
+  .potpis b{font-size:2.1rem}
+  .put{grid-template-columns:1fr;gap:0}
+  .put::before{left:55px;right:auto;top:30px;bottom:60px;width:1px;height:auto}
+  .kor{display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center;text-align:left;padding:12px 0}
+  .kor .tacka{display:none}
+  .kor .ph{margin:0}
+  .kor h3{font-size:1.2rem}
+  .kor p{font-size:.86rem;margin:0}
+  .oblak{font-size:.54rem;padding:5px 7px;left:6px;bottom:7px;border-radius:9px 9px 9px 3px}
+  .etiketa{font-size:.44rem;padding:4px 6px;left:6px;top:6px;letter-spacing:.14em}
+  .kor .crop{width:11px;height:11px}
+  .kor .crop.tl,.kor .crop.tr{top:7px}.kor .crop.bl,.kor .crop.br{bottom:7px}
+  .kor .crop.tl,.kor .crop.bl{left:7px}.kor .crop.tr,.kor .crop.br{right:7px}
+  .kako-cta{margin-top:36px}
+  .kako-cta .btn{display:block;width:100%;text-align:center;padding:18px 10px}
+  .kako-cta .gratis{font-size:.74rem;padding:10px 14px}
+}
 
 /* ---------- quote ---------- */
 .testi{background:var(--sage);text-align:center}
@@ -700,7 +744,7 @@ header nav a{white-space:nowrap}
 .tb-msg.out{opacity:0;transform:translateY(-100%)}
 .tb-msg b{font-weight:500;color:var(--gold-2)}
 .tb-msg::before,.tb-msg::after{content:"✦";font-size:.5rem;color:var(--gold);opacity:.7;margin:0 .9em}
-@media(max-width:600px){.topbar{height:34px;font-size:.58rem;letter-spacing:.08em}.tb-msg::before,.tb-msg::after{display:none}}
+@media(max-width:600px){.topbar{height:36px;font-size:.66rem;letter-spacing:.06em}.tb-msg::before,.tb-msg::after{display:none}}
 @media(prefers-reduced-motion:reduce){.tb-msg{transform:none!important;transition:opacity .4s}}
 
 /* ---------- meni: padajuća lista Pozivnice ---------- */

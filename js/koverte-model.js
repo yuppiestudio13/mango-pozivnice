@@ -43,10 +43,13 @@
   const OBLICI = {
     kl: { ime: "Klasična 13 × 17 cm", kratko: "Klasična 13 × 17", opis: "dugačak šiljat preklop sa zaobljenim vrhom" },
     kp: { ime: "Kvadratna 15 × 15 cm", kratko: "Kvadratna 15 × 15", opis: "veliki šiljat preklop sa zaobljenim vrhom" },
-    kv: { ime: "Kvadratna 15 × 15 cm, na vađenje", kratko: "Na vađenje 15 × 15", opis: "džep bez preklopa, polukružni izrez za prst" }
+    kv: { ime: "Kvadratna 15 × 15 cm, na vađenje", kratko: "Na vađenje 15 × 15", opis: "džep bez preklopa, polukružni izrez za prst" },
+    kr: { ime: "13 × 17 cm, ravan preklop", kratko: "Ravan preklop 13 × 17", opis: "uzak preklop sa kosim stranama, moderan izgled" },
+    kd: { ime: "13 × 17 cm, na vađenje", kratko: "Na vađenje 13 × 17", opis: "džep bez preklopa, polukružni izrez za prst" },
+    dz: { ime: "Koverta-džep 10,7 × 19,7 cm", kratko: "Džep 10,7 × 19,7", opis: "za pozivnicu 10 × 19, šiljat preklop se uvlači u džep" }
   };
   // koja koverta iz cenovnika ima koji oblik
-  const IZ_CENOVNIKA = { kov13: "kl", kov15: "kp", kov15v: "kv", kovplis: "kl" };
+  const IZ_CENOVNIKA = { kov13: "kl", kov13r: "kr", kov13d: "kd", kov15: "kp", kov15v: "kv", kovdz: "dz", kovplis: "kl" };
   // plišana koverta bira samo pliš, obične sve ostale papire
   const grupeZa = kov => GRUPE.filter(g => !!g.plis === (kov === "kovplis"));
 
@@ -57,9 +60,9 @@
   const svetla = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); return .299 * r + .587 * g + .114 * b > 150; };
 
   let br = 0;
-  // oblik: kl | kp | kv;  pogled: "z" (zatvorena) | "o" (otvorena, sa pozivnicom)
+  // oblik: kl | kp | kv | kr | kd | dz;  pogled: "z" (zatvorena) | "o" (otvorena, sa pozivnicom)
   function svg(oblik, pogled, boja, opts = {}) {
-    const id = "km" + (++br), t = TEX[boja.g.tex], c = boja.hex;
+    const id = "km" + (++br), t = TEX[boja.g.tex], c = boja.hex, imeO = OBLICI[oblik].ime;
     const tx = svetla(c) ? "#6b5d52" : c;
     const T = `fill="url(#${id}t)" style="mix-blend-mode:overlay" opacity=".45"`;
     const papir = d => `<path d="${d}" fill="${c}"/><path d="${d}" ${T}/>`;
@@ -74,11 +77,16 @@
       <text x="${cx}" y="${y0 + 32}" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="25" fill="${tx}">Jelena &amp; Marko</text>
       <text x="${cx}" y="${y0 + 52}" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="10.5" letter-spacing="2" fill="#8d7f72">20 · 06 · 2027</text></g>`;
     let vb, body;
-    if (oblik === "kl" || oblik === "kp") {
+    if (oblik === "kl" || oblik === "kp" || oblik === "kr") {
+      const kr = oblik === "kr"; if (kr) oblik = "kl";
       const W = oblik === "kl" ? 340 : 260, H = 260, m = W / 2;
       const kx = oblik === "kl" ? 33 : 23, ky = oblik === "kl" ? 146 : 156, vy = oblik === "kl" ? 181 : 190;
-      const FL = `M0 0 L${W} 0 L${m + kx} ${ky} Q${m} ${vy} ${m - kx} ${ky} Z`;
-      const FLO = `M0 0 L${W} 0 L${m + kx} ${-ky} Q${m} ${-vy} ${m - kx} ${-ky} Z`;
+      let FL = `M0 0 L${W} 0 L${m + kx} ${ky} Q${m} ${vy} ${m - kx} ${ky} Z`;
+      let FLO = `M0 0 L${W} 0 L${m + kx} ${-ky} Q${m} ${-vy} ${m - kx} ${-ky} Z`;
+      if (kr) {   // ravan preklop: trapez dubine 34 mm (68 px), kose strane, blago zaobljeni uglovi
+        FL = "M0 0 L340 0 L297 65 Q295 68 291 68 L49 68 Q45 68 43 65 Z";
+        FLO = "M0 0 L340 0 L297 -65 Q295 -68 291 -68 L49 -68 Q45 -68 43 -65 Z";
+      }
       const ay = oblik === "kl" ? 128 : 138;
       const SEAM = `M4 256 L${m} ${ay} L${W - 4} 256`;
       if (pogled === "z") {
@@ -87,13 +95,42 @@
           ivica(FL) + `<path d="${FL}" ${T}/>` + svetlo(FL) + `<path d="M2 1 L${W - 2} 1" stroke="#000" stroke-opacity=".12"/>`;
       } else {
         const FR = `M0 0 L${m - 20} ${oblik === "kl" ? 112 : 104} Q${m} ${oblik === "kl" ? 127 : 116} ${m + 20} ${oblik === "kl" ? 112 : 104} L${W} 0 L${W} ${H} L0 ${H} Z`;
-        vb = `-14 ${-vy - 14} ${W + 28} ${H + vy + 34}`;
+        vb = kr ? "-14 -110 368 404" : `-14 ${-vy - 14} ${W + 28} ${H + vy + 34}`;
         body = `<g filter="url(#${id}s)"><path d="${FLO}" fill="${c}"/><path d="${rect(W, H)}" fill="${c}"/></g>` +
           `<path d="${FLO}" ${T}/><path d="${rect(W, H)}" ${T}/><path d="${FLO}" fill="#000" opacity=".10"/><path d="${rect(W, H)}" fill="#000" opacity=".22"/>` +
           `<path d="M2 0 L${W - 2} 0" stroke="#000" stroke-opacity=".25"/>` +
-          poz(oblik === "kl" ? 18 : 12, -70, W - (oblik === "kl" ? 36 : 24), 320, m, -34) +
+          poz(oblik === "kl" ? 18 : 12, kr ? -38 : -70, W - (oblik === "kl" ? 36 : 24), kr ? 290 : 320, m, kr ? -2 : -34) +
           ivica(FR) + `<path d="${FR}" ${T}/>` + svetlo(FR) +
           `<path d="M4 256 L${m} ${oblik === "kl" ? 127 : 117} L${W - 4} 256" fill="none" stroke="#000" stroke-opacity=".2" stroke-width=".8"/>`;
+      }
+    } else if (oblik === "kd") {   // džep 13 × 17 uspravno (2 px = 1 mm), otvor na kraćoj strani, izrez ⌀ 30 mm
+      const SQ = "M0 0 L100 0 A30 30 0 0 0 160 0 L260 0 L260 340 L0 340 Z";
+      const ivic = `<path d="M1 .8 L100 .8 M160 .8 L259 .8" stroke="#000" stroke-opacity=".18"/>`;
+      if (pogled === "z") { vb = "-14 -14 288 374"; body = senka(SQ) + `<path d="${SQ}" ${T}/>` + svetlo(SQ) + ivic; }
+      else { vb = "-14 -130 288 484"; body = poz(5, -116, 250, 330, 130, -80) + senka(SQ) + `<path d="${SQ}" ${T}/>` + svetlo(SQ) + ivic; }
+    } else if (oblik === "dz") {   // koverta-džep 10,7 × 19,7 (1,6 px = 1 mm): preklop 121 mm, džep 78 mm, izrez ⌀ 30 mm
+      const W = 171, H = 315, m = W / 2, dy = H - 125;
+      const TL = rect(W, H);
+      const FL = `M0 0 L${W} 0 L${m + 11} 182 Q${m} 196 ${m - 11} 182 Z`;
+      const FLO = `M0 0 L${W} 0 L${m + 11} -182 Q${m} -196 ${m - 11} -182 Z`;
+      const DZ = `M0 ${dy} L${m - 24} ${dy} A24 24 0 0 0 ${m + 24} ${dy} L${W} ${dy} L${W} ${H - 3} Q${W} ${H} ${W - 3} ${H} L3 ${H} Q0 ${H} 0 ${H - 3} Z`;
+      const ivic = `<path d="M1 ${dy + .8} L${m - 24} ${dy + .8} M${m + 24} ${dy + .8} L${W - 1} ${dy + .8}" stroke="#000" stroke-opacity=".18"/>`;
+      if (pogled === "z") {
+        vb = `-40 -14 ${W + 80} ${H + 34}`;
+        body = senka(TL) + `<path d="${TL}" ${T}/>` + ivica(FL) + `<path d="${FL}" ${T}/>` + svetlo(FL) +
+          ivica(DZ) + `<path d="${DZ}" ${T}/>` + svetlo(DZ) + ivic;
+      } else {
+        const ser = `font-family="Cormorant Garamond, Georgia, serif"`;
+        vb = `-70 -210 ${W + 140} ${H + 230}`;
+        body = `<g filter="url(#${id}s)"><path d="${FLO}" fill="${c}"/><path d="${TL}" fill="${c}"/></g>` +
+          `<path d="${FLO}" ${T}/><path d="${TL}" ${T}/><path d="${FLO}" fill="#000" opacity=".10"/><path d="${TL}" fill="#000" opacity=".22"/>` +
+          `<path d="M2 0 L${W - 2} 0" stroke="#000" stroke-opacity=".25"/>` +
+          `<g filter="url(#${id}i)"><rect x="5.5" y="-70" width="160" height="304" rx="2" fill="#fbf8f2"/>
+          <text x="${m}" y="-34" text-anchor="middle" ${ser} font-size="8" letter-spacing="2.4" fill="#8d7f72">POZIVNICA ZA VENČANJE</text>
+          <text x="${m}" y="0" text-anchor="middle" ${ser} font-style="italic" font-size="22" fill="${tx}">Jelena</text>
+          <text x="${m}" y="24" text-anchor="middle" ${ser} font-style="italic" font-size="22" fill="${tx}">&amp; Marko</text>
+          <text x="${m}" y="46" text-anchor="middle" ${ser} font-size="8.5" letter-spacing="2" fill="#8d7f72">20 · 06 · 2027</text></g>` +
+          ivica(DZ) + `<path d="${DZ}" ${T}/>` + svetlo(DZ) + ivic;
       }
     } else {
       const SQ = "M0 0 L108 0 A22 22 0 0 0 152 0 L260 0 L260 260 L0 260 Z";
@@ -101,7 +138,7 @@
       if (pogled === "z") { vb = "-14 -14 288 294"; body = senka(SQ) + `<path d="${SQ}" ${T}/>` + svetlo(SQ) + ivic; }
       else { vb = "-14 -110 288 390"; body = poz(10, -96, 240, 240, 130, -62) + senka(SQ) + `<path d="${SQ}" ${T}/>` + svetlo(SQ) + ivic; }
     }
-    return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${OBLICI[oblik].ime}, ${boja.naziv}"${opts.cls ? ` class="${opts.cls}"` : ""}>
+    return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${imeO}, ${boja.naziv}"${opts.cls ? ` class="${opts.cls}"` : ""}>
       <defs>
         <pattern id="${id}t" patternUnits="userSpaceOnUse" width="${t.w}" height="${t.h}"><image href="${t.src}" width="${t.w}" height="${t.h}" preserveAspectRatio="none"/></pattern>
         <linearGradient id="${id}l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>

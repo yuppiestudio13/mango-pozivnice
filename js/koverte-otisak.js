@@ -1,4 +1,4 @@
-/* Zlatotisak i blindruk na koverti: 10 stilova inicijala, crtano preko modela koverte (js/koverte-model.js).
+/* Zlatotisak i blindruk na koverti: 12 stilova inicijala, crtano preko modela koverte (js/koverte-model.js).
    Otisak je na preklopu (klasična, kvadratna, ravan preklop), a na kovertama na vađenje na sredini prednje strane.
    Za sada samo papirne koverte (pliš kasnije). Stilovi su po uzoru na naše fotografije gotovih koverti. */
 (function () {
@@ -6,6 +6,9 @@
   const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   // P = boja ili url(#gradijent) kojom se crta otisak; svaki stil je centriran oko (0, 0), širine do ~80, visine do ~56
   const t = (x, y, s, atr, P) => `<text x="${x}" y="${y}" ${atr} fill="${P}">${s}</text>`;
+  const pt = (d, P, w) => `<path d="${d}" fill="none" stroke="${P}" stroke-width="${w}"/>`;
+  const par = (a, b, P, atr, dx, y) => t(-dx, y, a, atr + ` text-anchor="middle"`, P) + t(dx, y, b, atr + ` text-anchor="middle"`, P);   // dva slova simetrično oko sredine
+  const LIST = "M0 0 Q3.6 -2.7 7.4 0 Q3.6 2.7 0 0Z";
   const crta = (y1, y2, P, w = .9) => `<line x1="0" y1="${y1}" x2="0" y2="${y2}" stroke="${P}" stroke-width="${w}"/>`;
 
   function venac(P) {   // dve grane lišća oko inicijala, otvorene na vrhu
@@ -22,23 +25,33 @@
   const STILOVI = [
     { id: "klasicni", ime: "Klasični", opis: "M | A",
       f: (a, b, d, P) => t(-6, 12, a, `${SER} font-size="36" font-weight="500" text-anchor="end"`, P) + crta(-15, 15, P, .8) + t(6, 12, b, `${SER} font-size="36" font-weight="500"`, P) },
-    { id: "rimski", ime: "Rimski", opis: "veća slova",
-      f: (a, b, d, P) => t(-5, 13, a, `font-family="Cinzel, serif" font-size="34" text-anchor="end"`, P) + crta(-14, 14, P, .7) + t(5, 13, b, `font-family="Cinzel, serif" font-size="34"`, P) },
-    { id: "rukopis", ime: "Rukopis", opis: "A & A",
-      f: (a, b, d, P) => t(-5, 9, a, `font-family="Great Vibes, cursive" font-size="38" text-anchor="end"`, P) + t(0, -7, "&amp;", `font-family="Great Vibes, cursive" font-size="13" text-anchor="middle"`, P) + t(7, 13, b, `font-family="Great Vibes, cursive" font-size="38"`, P) },
     { id: "kaligrafija", ime: "Kaligrafija", opis: "spojena slova",
       f: (a, b, d, P) => t(1, 11, a, `font-family="Pinyon Script, cursive" font-size="44" text-anchor="end"`, P) + t(-3, 17, b, `font-family="Pinyon Script, cursive" font-size="44"`, P) },
     { id: "isprepleteni", ime: "Isprepleteni", opis: "monogram",
       f: (a, b, d, P) => t(-8, 6, a, `font-family="Bodoni Moda, serif" font-size="40" text-anchor="middle"`, P) + t(10, 19, b, `font-family="Bodoni Moda, serif" font-size="40" text-anchor="middle"`, P) },
     { id: "kurziv", ime: "Kurziv", opis: "M & A",
       f: (a, b, d, P) => t(-9, 11, a, `${SER} font-style="italic" font-size="36" text-anchor="end"`, P) + t(0, 9, "&amp;", `${SER} font-style="italic" font-size="20" text-anchor="middle"`, P) + t(9, 11, b, `${SER} font-style="italic" font-size="36"`, P) },
-    { id: "krug", ime: "U krugu", opis: "monogram u krugu",
-      f: (a, b, d, P) => `<circle r="27" fill="none" stroke="${P}" stroke-width=".9"/><circle r="24.5" fill="none" stroke="${P}" stroke-width=".4"/>` +
-        t(-1.5, 8.5, a, `${SER} font-size="25" font-weight="500" text-anchor="end"`, P) + t(1.5, 8.5, b, `${SER} font-size="25" font-weight="500"`, P) },
-    { id: "venac", ime: "U vencu", opis: "lišće oko inicijala",
-      f: (a, b, d, P) => venac(P) + t(-6, 7, a, `${SER} font-style="italic" font-size="24" text-anchor="end"`, P) + t(0, 5.5, "&amp;", `${SER} font-style="italic" font-size="13" text-anchor="middle"`, P) + t(6, 7, b, `${SER} font-style="italic" font-size="24"`, P) },
     { id: "moderni", ime: "Moderni", opis: "M · A",
       f: (a, b, d, P) => t(-9, 9, a, `font-family="Jost, sans-serif" font-weight="300" font-size="26" text-anchor="end"`, P) + `<circle cx="0" cy="0" r="1.3" fill="${P}"/>` + t(9, 9, b, `font-family="Jost, sans-serif" font-weight="300" font-size="26"`, P) },
+    { id: "uspravni", ime: "Uspravni", opis: "jedno slovo iznad drugog",
+      f: (a, b, d, P) => t(0, -5, a, `${SER} font-size="27" font-weight="500" text-anchor="middle"`, P) + `<line x1="-10" y1="1" x2="10" y2="1" stroke="${P}" stroke-width=".6"/>` + t(0, 25, b, `${SER} font-size="27" font-weight="500" text-anchor="middle"`, P) },
+    { id: "krug", ime: "U krugu", opis: "monogram u krugu",
+      // svako slovo centrirano na svoju tačku, simetrično oko sredine kruga (M je šire od A, pa ne sme da vuče u stranu)
+      f: (a, b, d, P) => `<circle r="27" fill="none" stroke="${P}" stroke-width=".9"/><circle r="24.5" fill="none" stroke="${P}" stroke-width=".4"/>` +
+        t(-9.5, 7.3, a, `${SER} font-size="23" font-weight="500" text-anchor="middle"`, P) + t(9.5, 7.3, b, `${SER} font-size="23" font-weight="500" text-anchor="middle"`, P) },
+    { id: "kvadrat", ime: "U kvadratu", opis: "dvostruki tanki okvir",
+      f: (a, b, d, P) => `<rect x="-24" y="-24" width="48" height="48" fill="none" stroke="${P}" stroke-width=".8"/><rect x="-21.5" y="-21.5" width="43" height="43" fill="none" stroke="${P}" stroke-width=".35"/>` +
+        par(a, b, P, `${SER} font-size="19" font-weight="500"`, 8.8, 6.6) },
+    { id: "srce", ime: "U srcu", opis: "tanko srce",
+      f: (a, b, d, P) => pt("M0 26C-30 6 -28 -22 -12 -22C-5 -22 -1 -17 0 -13C1 -17 5 -22 12 -22C28 -22 30 6 0 26Z", P, .8) +
+        par(a, b, P, `${SER} font-style="italic" font-size="16"`, 7.4, 3.2) },
+    { id: "venac", ime: "U vencu", opis: "lišće oko inicijala",
+      f: (a, b, d, P) => venac(P) + t(-6, 7, a, `${SER} font-style="italic" font-size="24" text-anchor="end"`, P) + t(0, 5.5, "&amp;", `${SER} font-style="italic" font-size="13" text-anchor="middle"`, P) + t(6, 7, b, `${SER} font-style="italic" font-size="24"`, P) },
+    { id: "grana", ime: "Sa grančicom", opis: "grančica ispod slova",
+      f: (a, b, d, P) => { let g = pt("M-22 16Q0 21 22 16", P, .6);
+        for (let i = 0; i < 7; i++) { const x = -18 + i * 6, y = 16 + 5 * (1 - (x / 22) ** 2) * .5, sk = (.8 - Math.abs(x) / 60).toFixed(2), r = x < 0 ? 180 : 0;
+          g += `<path d="${LIST}" fill="${P}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r - 40}) scale(${sk})"/><path d="${LIST}" fill="${P}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r + 40}) scale(${sk})"/>`; }
+        return g + t(-4, 6, a, `${SER} font-style="italic" font-size="27" text-anchor="end"`, P) + t(0, 3, "&amp;", `${SER} font-style="italic" font-size="12" text-anchor="middle"`, P) + t(4, 6, b, `${SER} font-style="italic" font-size="27"`, P); } },
     { id: "datum", ime: "Sa datumom", opis: "inicijali i datum",
       f: (a, b, d, P) => t(-5, 3, a, `${SER} font-size="30" font-weight="500" text-anchor="end"`, P) + crta(-18, 5, P, .7) + t(5, 3, b, `${SER} font-size="30" font-weight="500"`, P) +
         t(0, 20, esc(d || ""), `font-family="Jost, sans-serif" font-weight="400" font-size="6.6" letter-spacing="2.2" text-anchor="middle"`, P) }

@@ -821,3 +821,57 @@ header nav .dd-menu a.dd-all{margin-top:6px;border-top:1px solid rgba(201,171,11
 .km-o em{font-style:normal;font-size:.85rem;white-space:nowrap}
 .km-o.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .km-nap{font-size:.8rem;font-weight:300;color:var(--stone);margin-top:18px}
+.ko{margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.ko.off .ko-obr,.ko.off .ko-in,.ko.off .ko-stilovi{opacity:.4;pointer-events:none}
+.ko-obr{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.ko-o{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:40px;padding:9px 15px;font:400 .85rem var(--sans);color:var(--ink);cursor:pointer}
+.ko-o i{width:14px;height:14px;border-radius:50%;flex:none}
+.ko-o i.bl{background:#efebe4;box-shadow:inset 1px 1px 2px rgba(0,0,0,.35),inset -1px -1px 1px #fff}
+.ko-o.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.ko-in{display:flex;flex-wrap:wrap;gap:14px 26px;margin-bottom:22px}
+.ko-in label{display:grid;gap:7px;font-size:.78rem;font-weight:300;color:var(--stone)}
+.ko-in label[hidden]{display:none}
+.ko-vel{display:grid;gap:7px}
+.ko-vl{font-size:.78rem;font-weight:300;color:var(--stone)}
+.ko-vel #koVel{display:flex;gap:8px;align-items:center;height:52px}
+.ko-in span{display:flex;gap:8px}
+.ko-in input{width:56px;height:52px;text-align:center;font:500 1.6rem var(--serif);color:var(--ink);border:1px solid var(--line);background:var(--paper);border-radius:0}
+.ko-in #koD{width:150px;font:400 1rem var(--sans);letter-spacing:.06em}
+.ko-in input:focus{outline:none;border-color:var(--ink)}
+.ko-stilovi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:560px){.ko-stilovi{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px) and (max-width:1100px){.ko-stilovi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ko-s{display:block;text-align:left;background:var(--paper);border:1px solid var(--line);padding:6px 6px 9px;cursor:pointer;font:inherit;color:var(--ink)}
+.ko-s svg{display:block;width:100%;height:auto;margin-bottom:7px}
+.ko-s b{display:block;font-weight:500;font-size:.85rem;padding:0 4px}
+.ko-s small{display:block;font-size:.74rem;font-weight:300;color:var(--stone);padding:0 4px}
+.ko-s.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+/* koraci (harmonika) u modelu koverte: otvoren samo jedan, prikaz koverte se lepi dok se skroluje */
+.kk{border-top:1px solid var(--line)}
+.kk:last-of-type{border-bottom:1px solid var(--line)}
+.kk-h{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;padding:16px 2px;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.kk-n{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:400 .78rem var(--sans);color:var(--stone)}
+.kk.open .kk-n{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.kk-t{flex:1;min-width:0;font-size:.66rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--stone)}
+.kk-t small{display:block;margin-top:4px;font-size:.92rem;font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kk.open .kk-t small{display:none}
+.kk-p{flex:none;font-size:.78rem;font-weight:300;color:var(--stone);text-decoration:underline;text-underline-offset:3px}
+.kk.open .kk-p{visibility:hidden}
+.kk-b{display:none;padding:2px 0 24px}
+.kk.open .kk-b{display:block}
+.kk .km-oblici{margin-bottom:0}
+.kk-dalje{margin-top:20px;background:var(--ink);color:var(--ivory);border:0;font:400 .7rem var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:12px 22px;cursor:pointer}
+.kk .ko-stilovi{display:flex;grid-template-columns:none;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;scrollbar-width:thin}
+.kk .ko-s{flex:0 0 112px;scroll-snap-align:start;padding:4px 4px 7px}
+.kk .ko-s b{font-size:.78rem;padding:0 2px}
+.kk .ko-s small{display:none}
+@media(min-width:900px){.km-stage{position:sticky;top:112px}}
+@media(max-width:899px){
+  .km{gap:0}
+  .km-stage{position:sticky;top:76px;z-index:5;padding:14px 14px 10px;box-shadow:0 8px 14px -12px rgba(58,42,34,.35)}
+  .km-stage svg{max-height:30vh;width:auto;max-width:100%}
+  .km-ime{font-size:1rem;margin-top:6px}
+  .km-ime small{display:none}
+  .km-otv{margin-top:8px;padding:8px 16px;font-size:.62rem}
+  .kk-lista{padding-top:10px}
+}

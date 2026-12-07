@@ -8,8 +8,8 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=35">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Cinzel:wght@400&family=Great+Vibes&family=Pinyon+Script&family=Bodoni+Moda:opsz,wght@6..96,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css?v=37">
 </head>
 <body>
 
@@ -112,7 +112,7 @@
     <div class="sec-head reveal">
       <div><div class="eyebrow">Probajte</div><h2 class="h-lg">Oblik i <em>boja</em></h2></div>
       <div class="sec-aside">
-        <p class="lead tight">Izaberite oblik koverte i papir, pa pogledajte kako izgleda zatvorena i sa pozivnicom unutra.</p>
+        <p class="lead tight">Izaberite oblik koverte i papir, dodajte svoje inicijale u zlatotisku ili blindruku, pa pogledajte kako izgleda zatvorena i sa pozivnicom unutra.</p>
       </div>
     </div>
     <div class="km">
@@ -121,11 +121,29 @@
         <p class="km-ime" id="kmIme"></p>
         <button type="button" class="km-otv" id="kmOtv">Otvori kovertu</button>
       </div>
-      <div>
-        <span class="km-lab">Oblik</span>
-        <div class="km-oblici" id="kmOblici"></div>
-        <span class="km-lab">Papir i boja</span>
-        <div id="kmBoje"></div>
+      <div class="kk-lista">
+        <div class="kk" data-k="oblik">
+          <button type="button" class="kk-h"><span class="kk-n">1</span><span class="kk-t">Oblik<small id="kkS-oblik"></small></span><span class="kk-p">Promeni</span></button>
+          <div class="kk-b"><div class="km-oblici" id="kmOblici"></div></div>
+        </div>
+        <div class="kk" data-k="papir">
+          <button type="button" class="kk-h"><span class="kk-n">2</span><span class="kk-t">Papir i boja<small id="kkS-papir"></small></span><span class="kk-p">Promeni</span></button>
+          <div class="kk-b"><div id="kmBoje"></div><button type="button" class="kk-dalje" data-dalje="otisak">Dalje: zlatotisak →</button></div>
+        </div>
+        <div class="kk" data-k="otisak" id="ko">
+          <button type="button" class="kk-h"><span class="kk-n">3</span><span class="kk-t">Zlatotisak ili blindruk<small id="kkS-otisak"></small></span><span class="kk-p">Promeni</span></button>
+          <div class="kk-b">
+            <div class="ko-obr" id="koObr"></div>
+            <div class="ko-in">
+              <label>Vaši inicijali<span><input id="koA" maxlength="1" value="M" autocomplete="off" aria-label="Prvo slovo"><input id="koB" maxlength="1" value="A" autocomplete="off" aria-label="Drugo slovo"></span></label>
+              <div class="ko-vel"><span class="ko-vl">Veličina otiska</span><span id="koVel"></span></div>
+              <label id="koDl" hidden>Datum<input id="koD" value="20.06.2027" maxlength="12" autocomplete="off"></label>
+            </div>
+            <span class="km-lab">Stil inicijala</span>
+            <div class="ko-stilovi" id="koStil"></div>
+            <p class="km-nap" id="koNap"></p>
+          </div>
+        </div>
         <p class="km-nap">Boje na ekranu su približne. Ako niste sigurni, pišite nam i poslaćemo vam fotografiju papira uživo.</p>
       </div>
     </div>
@@ -242,21 +260,66 @@ document.querySelectorAll('[role=tablist]').forEach(list=>{
 });
 </script>
 <script src="js/koverte-model.js?v=6"></script>
+<script src="js/koverte-otisak.js?v=3"></script>
 <script>
 (function(){
   const K=KovModel, CENE={kl:40,kr:50,kd:50,kp:50,kv:50};
-  let ob="kl", boja=K.sve[0], obicna=boja, otv=false;   // pliš postoji samo kao klasična 13 × 17, 120 din
+  const KO=KovOtisak, ot={obr:"bez",stil:"klasicni",a:"M",b:"A",d:"20.06.2027",vel:30};
+  let ob="kl", boja=K.sve[0], obicna=boja, otv=false, korak="oblik";   // pliš postoji samo kao klasična 13 × 17, 120 din
   const $=id=>document.getElementById(id);
   function crtaj(){
-    $("kmSvg").innerHTML=K.svg(ob,otv?"o":"z",boja);
+    $("kmSvg").innerHTML=KO.dodaj(K.svg(ob,otv?"o":"z",boja),ob,otv?"o":"z",boja,ot);
+    otisak();
     $("kmIme").innerHTML=boja.ime+"<small>"+boja.g.papir+" · "+boja.g.opis+"</small>";
     $("kmOtv").textContent=otv?"Zatvori kovertu":(ob==="kv"||ob==="kd"?"Izvuci pozivnicu":"Otvori kovertu");
     $("kmOblici").innerHTML=Object.entries(K.OBLICI).map(([id,o])=>'<button type="button" class="km-o'+(id===ob?' on':'')+'" data-o="'+id+'" aria-pressed="'+(id===ob)+'"><span><b>'+o.ime+'</b><small>'+o.opis+'</small></span><em>'+(boja.g.plis&&id==="kl"?120:CENE[id])+' din</em></button>').join("");
     $("kmBoje").innerHTML=K.kruzici(boja.naziv);
+    // koraci (harmonika): otvoren je samo jedan, ostali pokazuju izbor u jednom redu
+    $("kkS-oblik").textContent=K.OBLICI[ob].ime+" · "+(boja.g.plis&&ob==="kl"?120:CENE[ob])+" din";
+    $("kkS-papir").textContent=boja.g.papir+" · "+boja.ime;
+    const obr=KO.OBRADE.find(o=>o[0]===ot.obr)[1], st=KO.STILOVI.find(s=>s.id===ot.stil);
+    $("kkS-otisak").textContent=boja.g.plis?"za pliš uskoro":ot.obr==="bez"?"bez otiska (opciono)":obr+" · "+st.ime+" · "+ot.a+" "+ot.b+" · "+ot.vel+" mm";
+    document.querySelectorAll(".kk").forEach(k=>{const on=k.dataset.k===korak;k.classList.toggle("open",on);k.querySelector(".kk-h").setAttribute("aria-expanded",on)});
+    KO.centriraj($("model"));
   }
-  $("kmOblici").onclick=e=>{const b=e.target.closest("[data-o]");if(b){ob=b.dataset.o;if(ob!=="kl"&&boja.g.plis)boja=obicna;crtaj()}};
+  function otvoriKorak(k){
+    korak=korak===k?"":k;crtaj();
+    if(korak)doKoraka(korak);
+  }
+  // otvoreni korak dovedi odmah ispod prikaza (na telefonu je prikaz zalepljen gore)
+  function doKoraka(k){
+    const el=document.querySelector('.kk[data-k="'+k+'"]'), r=$("kmSvg").parentNode.getBoundingClientRect();
+    const gore=innerWidth<900?76+r.height+6:120, y=el.getBoundingClientRect().top;
+    if(y<gore||y>innerHeight*.6)scrollTo({top:scrollY+y-gore,behavior:"smooth"});
+  }
+  document.querySelectorAll(".kk-h").forEach(h=>h.onclick=()=>otvoriKorak(h.parentNode.dataset.k));
+  document.querySelector(".kk-dalje").onclick=()=>{korak="otisak";crtaj();doKoraka("otisak")};
+  $("kmOblici").onclick=e=>{const b=e.target.closest("[data-o]");if(b){ob=b.dataset.o;if(ob!=="kl"&&boja.g.plis)boja=obicna;korak="papir";crtaj();doKoraka("papir")}};
   $("kmBoje").onclick=e=>{const b=e.target.closest("[data-km]");if(b){boja=K.nadji(b.dataset.km);if(boja.g.plis)ob="kl";else obicna=boja;crtaj()}};
   $("kmOtv").onclick=()=>{otv=!otv;crtaj()};
+  // zlatotisak i blindruk: na preklopu, a kod koverti na vađenje na sredini; za sada samo papirne koverte
+  function otisak(){
+    const pl=!!boja.g.plis, kd=ob==="kd"||ob==="kv";
+    $("koObr").innerHTML=KO.OBRADE.map(([id,ime])=>'<button type="button" class="ko-o'+(id===ot.obr?' on':'')+'" data-obr="'+id+'" aria-pressed="'+(id===ot.obr)+'"'+(pl?' disabled':'')+'>'+
+      (KO.FOLIJE[id]?'<i style="background:'+KO.FOLIJE[id].boja+'"></i>':id==="bez"?'':'<i class="bl"></i>')+ime+'</button>').join("");
+    $("koStil").innerHTML=KO.STILOVI.map(s=>'<button type="button" class="ko-s'+(s.id===ot.stil&&ot.obr!=="bez"?' on':'')+'" data-stil="'+s.id+'"'+(pl?' disabled':'')+'>'+KO.plocica(s.id,ot,boja)+'<b>'+s.ime+'</b><small>'+s.opis+'</small></button>').join("");
+    $("koDl").hidden=ot.stil!=="datum";
+    $("koVel").innerHTML=[30,40].map(v=>'<button type="button" class="ko-o'+(v===ot.vel?' on':'')+'" data-vel="'+v+'" aria-pressed="'+(v===ot.vel)+'">'+v+' × '+v+' mm</button>').join("");
+    KO.centriraj($("model"));
+    $("ko").classList.toggle("off",pl);
+    $("koNap").innerHTML=pl?"Probu otiska na plišanim kovertama dodajemo uskoro. Zlatni ili srebrni monogram na plišu radimo, pišite nam.":
+      ot.obr==="bez"?"Izaberite foliju ili blindruk, pa stil inicijala. Otisak je "+(kd?"na sredini koverte.":"na preklopu koverte.")+" Opcioni dodatak: kliše 4800 din jednom, zatim 40 din po koverti.":
+      (kd?"Otisak je na sredini koverte. ":"Otisak je na preklopu koverte. ")+(otv&&!kd?"Zatvorite kovertu da biste ga videli. ":"")+"Ceo otisak staje u kvadrat "+ot.vel+" × "+ot.vel+" mm"+(ob==="kr"?" (na ravnom preklopu najviše 24 mm visine)":"")+". Kliše 4800 din jednom, zatim 40 din po koverti. Pre izrade vam šaljemo pripremu na odobrenje.";
+  }
+  $("koObr").onclick=e=>{const b=e.target.closest("[data-obr]");if(b){ot.obr=b.dataset.obr;if(ot.obr!=="bez")otv=otv&&(ob==="kd"||ob==="kv");crtaj()}};
+  $("koStil").onclick=e=>{const b=e.target.closest("[data-stil]");if(b){ot.stil=b.dataset.stil;if(ot.obr==="bez")ot.obr="zlato";if(ob!=="kd"&&ob!=="kv")otv=false;crtaj()}};
+  const slovo=el=>{el.value=el.value.replace(/[^\p{L}]/gu,"").slice(-1).toUpperCase();return el.value};
+  $("koA").oninput=e=>{ot.a=slovo(e.target)||"M";if(e.target.value)$("koB").focus();if(ot.obr==="bez")ot.obr="zlato";crtaj()};
+  $("koB").oninput=e=>{ot.b=slovo(e.target)||"A";if(ot.obr==="bez")ot.obr="zlato";crtaj()};
+  $("koVel").onclick=e=>{const b=e.target.closest("[data-vel]");if(b){ot.vel=+b.dataset.vel;if(ot.obr==="bez")ot.obr="zlato";crtaj()}};
+  $("koD").oninput=e=>{ot.d=e.target.value;crtaj()};
+  ["koA","koB"].forEach(i=>$(i).onfocus=e=>e.target.select());
+  if(document.fonts)document.fonts.ready.then(crtaj);
   crtaj();
 })();
 </script>

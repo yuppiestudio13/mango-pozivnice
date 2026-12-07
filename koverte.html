@@ -86,8 +86,7 @@
         <ul class="mini-specs">
           <li><b>13 × 17 cm</b><span>40 din</span></li>
           <li><b>15 × 15 cm</b><span>50 din</span></li>
-          <li><b>10,7 × 19,7 cm</b><span>50 din</span></li>
-          <li><b>6 modela</b><span>klasična, ravan preklop, kvadratna, na vađenje i džep</span></li>
+          <li><b>5 modela</b><span>klasična, ravan preklop, kvadratna i na vađenje</span></li>
         </ul>
       </div>
     </div>
@@ -242,10 +241,10 @@ document.querySelectorAll('[role=tablist]').forEach(list=>{
   tabs.forEach((b,i)=>{b.onclick=()=>pick(b);b.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus()}}});
 });
 </script>
-<script src="js/koverte-model.js?v=4"></script>
+<script src="js/koverte-model.js?v=5"></script>
 <script>
 (function(){
-  const K=KovModel, CENE={kl:40,kr:50,kd:50,kp:50,kv:50,dz:50};
+  const K=KovModel, CENE={kl:40,kr:50,kd:50,kp:50,kv:50};
   let ob="kl", boja=K.sve[0], obicna=boja, otv=false;   // pliš postoji samo kao klasična 13 × 17, 120 din
   const $=id=>document.getElementById(id);
   function crtaj(){

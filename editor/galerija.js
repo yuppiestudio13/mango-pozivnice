@@ -77,7 +77,8 @@
     "mg-inicijali-cvet": "moderni monogram", "mg-monogram-jw": "moderni minimal monogram", "mg-zeleni-monogram": "moderni monogram",
     "mg-tipografija": "moderni minimal", "mg-linijske-grancice": "moderni minimal", "mg-luk-inicijali": "moderni monogram",
     "mg-linijski-luk": "moderni minimal monogram", "mg-luk-gravura": "moderni", "mg-masline": "moderni cvetni",
-    "mg-minimal-linija": "moderni minimal", "mg-linijski-list": "moderni minimal", "mg-zlatne-ruze": "moderni cvetni"
+    "mg-minimal-linija": "moderni minimal", "mg-linijski-list": "moderni minimal", "mg-zlatne-ruze": "moderni cvetni",
+    "mg-luk-akvarel": "moderni cvetni", "mg-boho-terakota": "moderni cvetni", "mg-bele-ruze-monogram": "moderni cvetni monogram"
   };
   /* Oznaka „Novo” (šabloni dodati 8. 11. 2026); skinuti kad prestanu da budu novi. */
   const NOVO = new Set(["mr-veseli-drugari", "mr-zeka-baloni", "mr-jednorog-cvece", "mr-dino-akvarel", "mr-jednorog-livada", "mr-pastelna-duga", "mr-flamingosi", "mr-jednorog-oblaci", "mr-sarena-duga", "mr-roze-duga",
@@ -85,7 +86,8 @@
     "mg-sukulenti", "mg-sukulenti-datum", "mg-plavo-cvece", "mg-heksagon-datum", "mg-lisce-akvarel", "mg-plavi-akvarel",
     "mg-breskva", "mg-pastelni", "mg-terakota-datum", "mg-terakota-traka", "mg-zlatno-datum", "mg-zlatno-cvece",
     "mg-art-deco", "mg-mermer-zlato", "mg-luk-monogram", "mg-inicijali-cvet", "mg-monogram-jw", "mg-zeleni-monogram", "mg-tipografija", "mg-linijske-grancice", "mg-luk-inicijali",
-    "mg-linijski-luk", "mg-luk-gravura", "mg-masline", "mg-minimal-linija", "mg-linijski-list", "mg-zlatne-ruze"]);
+    "mg-linijski-luk", "mg-luk-gravura", "mg-masline", "mg-minimal-linija", "mg-linijski-list", "mg-zlatne-ruze",
+    "mg-luk-akvarel", "mg-boho-terakota", "mg-bele-ruze-monogram", "mr-zlatna-jedinica"]);
   /* Najprodavanije: prve u Radionici (u svakoj kartici), sa oznakom „Najprodavanije”. Redosled ovde = redosled na sajtu. */
   const NAJ = ["boarding-roza", "marija1", "milica-nov-1-crveno"];
   const FONT = Object.fromEntries(FONTOVI.map(([n, c, cy, w, i, own]) => [n, { own: !!own, w: w.split(",").map(Number), i: i ? i.split(",").map(Number) : [] }]));

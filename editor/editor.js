@@ -868,7 +868,11 @@ function renderArc(el, L) {
   a.replaceChildren(...ch);
 }
 // Font stigne kasnije (Google): slova na luku se ponovo rasporede.
-document.fonts.addEventListener("loadingdone", () => document.querySelectorAll(".L.luk").forEach(el => el._L && renderArc(el, el._L)));
+document.fonts.addEventListener("loadingdone", () => {
+  document.querySelectorAll(".L.luk").forEach(el => el._L && renderArc(el, el._L));
+  // font stigao posle prve provere ivica: zamenski font je širi, pa bi crveni okvir ostao bez razloga
+  layersEl.querySelectorAll(".L").forEach(el => { const L = get(el.dataset.id); if (L) checkSafe(el, L); });
+});
 function makeLayer(L, live = true) {
   const el = document.createElement("div");
   el.className = "L"; el.dataset.id = L.id;

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=33">
+<link rel="stylesheet" href="stil.css?v=34">
 </head>
 <body>
 
@@ -86,7 +86,7 @@
         <ul class="mini-specs">
           <li><b>13 × 17 cm</b><span>40 din</span></li>
           <li><b>15 × 15 cm</b><span>50 din</span></li>
-          <li><b>2 modela</b><span>klasična i sa izvlačenjem</span></li>
+          <li><b>3 modela</b><span>klasična, kvadratna i na vađenje</span></li>
         </ul>
       </div>
     </div>
@@ -103,6 +103,31 @@
       <div class="swatch reveal"><div class="ph"><img src="slike/k-narandzasta.jpg" alt="Narandžaste i krem koverte" loading="lazy"></div><h3><i style="background:#d8743a"></i>Narandžasta</h3><p>Odvažna i vesela.</p></div>
       <div class="swatch reveal"><div class="ph"><img src="slike/k-bordo.jpg" alt="Bordo koverte" loading="lazy"></div><h3><i style="background:#8c1d24"></i>Bordo</h3><p>Raskošna, za zimska slavlja.</p></div>
       <div class="swatch reveal"><div class="ph"><img src="slike/k-crna.jpg" alt="Crne koverte" loading="lazy"></div><h3><i style="background:#1e1e1e"></i>Crna</h3><p>Elegantna, uz zlatni foliotisak.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="model" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow">Probajte</div><h2 class="h-lg">Oblik i <em>boja</em></h2></div>
+      <div class="sec-aside">
+        <p class="lead tight">Izaberite oblik koverte i papir, pa pogledajte kako izgleda zatvorena i sa pozivnicom unutra.</p>
+      </div>
+    </div>
+    <div class="km">
+      <div class="km-stage">
+        <div id="kmSvg"></div>
+        <p class="km-ime" id="kmIme"></p>
+        <button type="button" class="km-otv" id="kmOtv">Otvori kovertu</button>
+      </div>
+      <div>
+        <span class="km-lab">Oblik</span>
+        <div class="km-oblici" id="kmOblici"></div>
+        <span class="km-lab">Papir i boja</span>
+        <div id="kmBoje"></div>
+        <p class="km-nap">Boje na ekranu su približne. Ako niste sigurni, pišite nam i poslaćemo vam fotografiju papira uživo.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -215,6 +240,25 @@ document.querySelectorAll('[role=tablist]').forEach(list=>{
   const pick=t=>tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on});
   tabs.forEach((b,i)=>{b.onclick=()=>pick(b);b.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus()}}});
 });
+</script>
+<script src="js/koverte-model.js?v=1"></script>
+<script>
+(function(){
+  const K=KovModel, CENE={kl:40,kp:50,kv:50};
+  let ob="kl", boja=K.sve[0], otv=false;
+  const $=id=>document.getElementById(id);
+  function crtaj(){
+    $("kmSvg").innerHTML=K.svg(ob,otv?"o":"z",boja);
+    $("kmIme").innerHTML=boja.ime+"<small>"+boja.g.papir+" · "+boja.g.opis+"</small>";
+    $("kmOtv").textContent=otv?"Zatvori kovertu":(ob==="kv"?"Izvuci pozivnicu":"Otvori kovertu");
+    $("kmOblici").innerHTML=Object.entries(K.OBLICI).map(([id,o])=>'<button type="button" class="km-o'+(id===ob?' on':'')+'" data-o="'+id+'" aria-pressed="'+(id===ob)+'"><span><b>'+o.ime+'</b><small>'+o.opis+'</small></span><em>'+CENE[id]+' din</em></button>').join("");
+    $("kmBoje").innerHTML=K.kruzici(boja.naziv);
+  }
+  $("kmOblici").onclick=e=>{const b=e.target.closest("[data-o]");if(b){ob=b.dataset.o;crtaj()}};
+  $("kmBoje").onclick=e=>{const b=e.target.closest("[data-km]");if(b){boja=K.nadji(b.dataset.km);crtaj()}};
+  $("kmOtv").onclick=()=>{otv=!otv;crtaj()};
+  crtaj();
+})();
 </script>
 <script src="js/sajt.js?v=3"></script>
 </body>

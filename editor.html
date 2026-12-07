@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link href="fontovi/fontovi.css?v=1" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=33">
-<link rel="stylesheet" href="editor/editor.css?v=29">
+<link rel="stylesheet" href="stil.css?v=34">
+<link rel="stylesheet" href="editor/editor.css?v=30">
 </head>
 <body>
 
@@ -313,7 +313,13 @@
           <p class="cfg-hint" id="cPasosNote" hidden style="margin:0 0 12px">Pasoš pozivnice se ne pakuju u kovertu. Uz njih može akrilni zlatni aviončić.</p>
           <span class="lab" id="cKovLab">Koverta</span>
           <div class="cfg-ch" id="cKov"></div>
-          <div class="f cfg-sub" id="cKovColorF" hidden><label for="cKovColor">Boja koverte</label><input id="cKovColor" placeholder="npr. krem, bela, zelena" maxlength="60"></div>
+          <div class="f cfg-sub" id="cKovColorF" hidden>
+            <div class="kov-pick" id="cKovPick">
+              <div class="kov-prev" id="cKovPrev"></div>
+              <div><span class="lab">Boja koverte <output id="cKovIme"></output></span><div id="cKovBoje"></div><p class="cfg-hint" style="margin:10px 0 0">Boje na ekranu su približne. <a href="koverte.html#model" target="_blank" rel="noopener">Pogledajte kovertu izbliza</a></p></div>
+            </div>
+            <div class="f cfg-sub" id="cKovTxt" style="margin:0"><label for="cKovColor">Boja koverte</label><input id="cKovColor" placeholder="npr. zelena, kraljevsko plava" maxlength="60"></div>
+          </div>
           <span class="lab" id="cOstLab" style="margin-top:18px">Ostalo</span>
           <div class="cfg-ch" id="cExtra"></div>
           <div class="f cfg-sub" id="cSealF" hidden><label for="cSeal">Boja i motiv pečata</label><input id="cSeal" placeholder="npr. zlatni, inicijali A&amp;J" maxlength="80"></div>
@@ -385,7 +391,8 @@
 <script src="sabloni/foto-okviri.js?v=4"></script>
 <script src="editor/foto.js?v=4"></script>
 <script src="js/narudzbine.js?v=4"></script>
-<script src="editor/editor.js?v=56"></script>
+<script src="js/koverte-model.js?v=1"></script>
+<script src="editor/editor.js?v=57"></script>
 <script src="js/sajt.js?v=3"></script>
 </body>
 </html>

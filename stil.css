@@ -793,3 +793,31 @@ header nav .dd-menu a.dd-all{margin-top:6px;border-top:1px solid rgba(201,171,11
 .utisak-s .sent{max-width:680px;margin:0 auto}
 .testi .t-more{margin-top:34px;text-align:center;font-size:.9rem;color:var(--stone)}
 .testi .t-more a{color:var(--green);text-underline-offset:4px}
+
+/* ---------- Model koverte (js/koverte-model.js): koverte.html i porudžbina u editoru ---------- */
+.km-grupa{margin-top:16px}
+.km-grupa:first-child{margin-top:0}
+.km-gl{font-size:.8rem;font-weight:300;color:var(--stone);margin-bottom:8px;line-height:1.4}
+.km-gl b{font-weight:500;color:var(--ink);margin-right:4px}
+.km-boje{display:flex;flex-wrap:wrap;gap:9px}
+.km-b{width:34px;height:34px;border-radius:50%;border:2px solid #fff;padding:0;cursor:pointer;box-shadow:0 0 0 1px var(--line);
+  background-color:var(--b);background-size:220px auto;background-position:center;background-blend-mode:overlay;transition:transform .15s}
+.km-b:hover{transform:scale(1.08)}
+.km-b.on{box-shadow:0 0 0 2px var(--ink)}
+.km{display:grid;gap:34px;align-items:start}
+.km>*{min-width:0}
+@media(min-width:900px){.km{grid-template-columns:1.15fr 1fr;gap:56px}}
+.km-stage{background:var(--sand);padding:34px 22px 22px;text-align:center}
+.km-stage svg{width:100%;max-width:520px;height:auto;margin:0 auto;overflow:visible}
+.km-ime{font-family:var(--serif);font-size:1.25rem;margin-top:14px}
+.km-ime small{display:block;font-family:var(--sans);font-size:.78rem;font-weight:300;color:var(--stone)}
+.km-otv{margin-top:14px;background:none;border:1px solid var(--ink);color:var(--ink);font:400 .7rem var(--sans);letter-spacing:.22em;text-transform:uppercase;padding:11px 22px;cursor:pointer}
+.km-otv:hover{background:var(--ink);color:var(--ivory)}
+.km-lab{display:block;font-size:.66rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--stone);margin:0 0 12px}
+.km-oblici{display:grid;gap:8px;margin-bottom:28px}
+.km-o{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:var(--paper);border:1px solid var(--line);padding:12px 16px;cursor:pointer;font:inherit;color:var(--ink)}
+.km-o b{font-weight:500;font-size:.92rem;display:block}
+.km-o small{font-size:.78rem;font-weight:300;color:var(--stone)}
+.km-o em{font-style:normal;font-size:.85rem;white-space:nowrap}
+.km-o.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.km-nap{font-size:.8rem;font-weight:300;color:var(--stone);margin-top:18px}

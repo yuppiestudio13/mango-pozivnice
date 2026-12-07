@@ -652,6 +652,16 @@ function renderCfg() {
   $("cKov").innerHTML = ch("radio", "ckov", "", !pr.kov, "Bez koverte", "", "") +
     kovs.map(id => { const K = dodatak(id); return ch("radio", "ckov", id, pr.kov === id, K.name, K.note, perKom(K.price)); }).join("");
   $("cKovColorF").hidden = !pr.kov || pasos;
+  // obične koverte: izbor boje iz modela (js/koverte-model.js); plišane i štampane: boja se upisuje
+  const kOb = window.KovModel && KovModel.IZ_CENOVNIKA[pr.kov];
+  $("cKovPick").hidden = !kOb; $("cKovTxt").hidden = !!kOb;
+  if (kOb && !pasos) {
+    const B = KovModel.nadji(pr.kb);
+    $("cKovBoje").innerHTML = KovModel.kruzici(B && B.naziv);
+    $("cKovIme").textContent = B ? B.naziv : pr.kb.trim() || "izaberite boju";
+    $("cKovPrev").innerHTML = KovModel.svg(kOb, "z", B || KovModel.sve.find(x => x.g.id === "dali" && x.ime === "Krem"));
+    $("cKovPrev").classList.toggle("bez", !B);
+  }
   if (document.activeElement !== $("cKovColor")) $("cKovColor").value = pr.kb;
   $("cExtra").innerHTML = OSTALO.filter(id => SAMO_PASOS.includes(id) === pasos && (id !== "mat" || (pr.st === "dig" && pr.pap === "350"))).map(id => {
     const X = dodatak(id), dis = !exOk(id) && (id === "vez" || X.uzKov);
@@ -757,7 +767,7 @@ $("cfg").addEventListener("change", e => {
   const t = e.target;
   if (t.name === "cpap" && !isPasos() && pr.st !== "fol") pr.pap = t.value;
   else if (t.name === "cst") return setStampa(t.value);
-  else if (t.name === "ckov") { pr.kov = t.value; if (pr.kov) pr.ex = pr.ex.filter(x => !dodatak(x)?.bezKov); }   // koverta isključuje paus omot
+  else if (t.name === "ckov") { pr.kov = t.value; if (pr.kov) pr.ex = pr.ex.filter(x => !dodatak(x)?.bezKov); if (window.KovModel && !KovModel.IZ_CENOVNIKA[pr.kov] && KovModel.nadji(pr.kb)) pr.kb = ""; }   // koverta isključuje paus omot
   else if (t.name === "cex") {
     pr.ex = pr.ex.filter(x => x !== t.value);
     if (t.checked) pr.ex.push(t.value);
@@ -780,6 +790,7 @@ $("cQty").addEventListener("input", e => { pr.q = Math.max(0, Math.min(5000, Mat
 $("cQty").addEventListener("blur", () => { if (pr.q < minQty()) { pr.q = minQty(); renderCfg(); commitSoon(); } });
 document.querySelectorAll(".q-b").forEach(b => b.onclick = () => { pr.q = Math.max(minQty(), Math.min(5000, (Math.max(pr.q, minQty()) + +b.dataset.q))); renderCfg(); commitSoon(); });
 $("cKovColor").addEventListener("input", e => { pr.kb = e.target.value.slice(0, 60); commitSoon(); });
+$("cKovBoje").addEventListener("click", e => { const b = e.target.closest("[data-km]"); if (!b) return; pr.kb = b.dataset.km.slice(0, 60); renderCfg(); commitSoon(); });
 $("cSeal").addEventListener("input", e => { pr.pb = e.target.value.slice(0, 80); commitSoon(); });
 
 /* ---------------- crtanje ---------------- */

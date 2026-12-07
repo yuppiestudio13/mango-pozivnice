@@ -1,0 +1,104 @@
+/* Model koverte: oblici, boje papira i crtanje koverte u izabranoj boji (SVG).
+   Koriste ga koverte.html (prikaz) i editor.html (izbor boje u porudžbini).
+   Boje Dalí Bordeaux i Artelibris Verde su uzete sa naših fotografija uzoraka,
+   ostale sa fotografija proizvođača i prodavca, pa su na ekranu približne. */
+(function () {
+  const TEX = {
+    filc: { src: "slike/koverte/filc-tekstura.jpg?v=1", w: 240, h: 85 },
+    art: { src: "slike/koverte/artelibris-tekstura.jpg?v=1", w: 412, h: 262 }
+  };
+
+  // [naziv za kupca, hex]
+  const GRUPE = [
+    { id: "dali", papir: "Dalí", opis: "filcana, hrapava površina · 200 g", tex: "filc", boje: [
+      ["Bordo", "#80343d"], ["Crvena", "#aa2e3d"], ["Teget", "#30374f"], ["Crna", "#2f2c2b"],
+      ["Ledeno siva", "#d6d7db"], ["Krem", "#f6f0d8"], ["Bela", "#f3f3f5"]] },
+    { id: "art", papir: "Artelibris", opis: "fina platnena tekstura · 120 g", tex: "art", boje: [
+      ["Tamnozelena", "#2a5a44"]] },
+    { id: "ee", papir: "Fabriano Elle Erre", opis: "blago teksturisan karton · 220 g", tex: "filc", boje: [
+      ["Bela", "#ececec"], ["Inje", "#e9e9e9"], ["Slonovača", "#dfd3c9"], ["Krem", "#decbb4"],
+      ["Svetlo žuta", "#eeda80"], ["Limun žuta", "#eedb43"], ["Žuta", "#f0dc06"], ["Oker", "#e5a72b"],
+      ["Narandžasto-žuta", "#e3951c"], ["Narandžasta", "#de8030"], ["Pečena zemlja", "#bf6c0d"], ["Braon", "#8c641a"],
+      ["Svetlo roze", "#e3c1d1"], ["Roze", "#d992b5"], ["Crvena", "#d74854"], ["Trešnja", "#ce2e36"],
+      ["Ljubičasta", "#91649c"], ["Svetloplava", "#aacfe2"], ["Nebo plava", "#3db1d8"], ["Azurna", "#019dd4"],
+      ["Plava", "#275ca0"], ["Grašak zelena", "#9dbc5d"], ["Zelena", "#7aaf43"], ["Maslinasta", "#63702c"],
+      ["Biserno siva", "#d1d8dc"], ["Svetlo siva", "#b0afab"], ["Gvozdeno siva", "#586068"], ["Crna", "#2d2d2d"]] }
+  ];
+
+  const OBLICI = {
+    kl: { ime: "Klasična 13 × 17 cm", kratko: "Klasična 13 × 17", opis: "dugačak šiljat preklop sa zaobljenim vrhom" },
+    kp: { ime: "Kvadratna 15 × 15 cm", kratko: "Kvadratna 15 × 15", opis: "veliki šiljat preklop sa zaobljenim vrhom" },
+    kv: { ime: "Kvadratna 15 × 15 cm, na vađenje", kratko: "Na vađenje 15 × 15", opis: "džep bez preklopa, polukružni izrez za prst" }
+  };
+  // koja koverta iz cenovnika ima koji oblik
+  const IZ_CENOVNIKA = { kov13: "kl", kov15: "kp", kov15v: "kv" };
+
+  const naziv = (g, b) => `${b[0]} (${g.papir}, ${g.opis.split("· ")[1]})`;
+  const sve = [];
+  GRUPE.forEach(g => g.boje.forEach(b => sve.push({ g, ime: b[0], hex: b[1], naziv: naziv(g, b) })));
+  const nadji = n => sve.find(x => x.naziv === n) || null;
+  const svetla = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); return .299 * r + .587 * g + .114 * b > 150; };
+
+  let br = 0;
+  // oblik: kl | kp | kv;  pogled: "z" (zatvorena) | "o" (otvorena, sa pozivnicom)
+  function svg(oblik, pogled, boja, opts = {}) {
+    const id = "km" + (++br), t = TEX[boja.g.tex], c = boja.hex;
+    const tx = svetla(c) ? "#6b5d52" : c;
+    const T = `fill="url(#${id}t)" style="mix-blend-mode:overlay" opacity=".45"`;
+    const papir = d => `<path d="${d}" fill="${c}"/><path d="${d}" ${T}/>`;
+    const senka = d => `<g filter="url(#${id}s)"><path d="${d}" fill="${c}"/></g>`;
+    const ivica = d => `<g filter="url(#${id}i)"><path d="${d}" fill="${c}"/></g>`;
+    const svetlo = d => `<path d="${d}" fill="url(#${id}l)"/>`;
+    const rect = (w, h) => `M3 0 H${w - 3} Q${w} 0 ${w} 3 V${h - 3} Q${w} ${h} ${w - 3} ${h} H3 Q0 ${h} 0 ${h - 3} V3 Q0 0 3 0 Z`;
+    const linije = (d, sa) => (sa ? `<path d="${d} Z" fill="#000" opacity=".035"/>` : "") +
+      `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.2" transform="translate(0 1)"/><path d="${d}" fill="none" stroke="#000" stroke-opacity=".22" stroke-width=".8"/>`;
+    const poz = (x, y, w, h, cx, y0) => `<g filter="url(#${id}i)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#fbf8f2"/>
+      <text x="${cx}" y="${y0}" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="10.5" letter-spacing="3" fill="#8d7f72">POZIVNICA ZA VENČANJE</text>
+      <text x="${cx}" y="${y0 + 32}" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="25" fill="${tx}">Jelena &amp; Marko</text>
+      <text x="${cx}" y="${y0 + 52}" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="10.5" letter-spacing="2" fill="#8d7f72">20 · 06 · 2027</text></g>`;
+    let vb, body;
+    if (oblik === "kl" || oblik === "kp") {
+      const W = oblik === "kl" ? 340 : 260, H = 260, m = W / 2;
+      const kx = oblik === "kl" ? 33 : 23, ky = oblik === "kl" ? 146 : 156, vy = oblik === "kl" ? 181 : 190;
+      const FL = `M0 0 L${W} 0 L${m + kx} ${ky} Q${m} ${vy} ${m - kx} ${ky} Z`;
+      const FLO = `M0 0 L${W} 0 L${m + kx} ${-ky} Q${m} ${-vy} ${m - kx} ${-ky} Z`;
+      const ay = oblik === "kl" ? 128 : 138;
+      const SEAM = `M4 256 L${m} ${ay} L${W - 4} 256`;
+      if (pogled === "z") {
+        vb = `-14 -14 ${W + 28} ${H + 34}`;
+        body = senka(rect(W, H)) + `<path d="${rect(W, H)}" ${T}/>` + linije(SEAM, true) +
+          ivica(FL) + `<path d="${FL}" ${T}/>` + svetlo(FL) + `<path d="M2 1 L${W - 2} 1" stroke="#000" stroke-opacity=".12"/>`;
+      } else {
+        const FR = `M0 0 L${m - 20} ${oblik === "kl" ? 112 : 104} Q${m} ${oblik === "kl" ? 127 : 116} ${m + 20} ${oblik === "kl" ? 112 : 104} L${W} 0 L${W} ${H} L0 ${H} Z`;
+        vb = `-14 ${-vy - 14} ${W + 28} ${H + vy + 34}`;
+        body = `<g filter="url(#${id}s)"><path d="${FLO}" fill="${c}"/><path d="${rect(W, H)}" fill="${c}"/></g>` +
+          `<path d="${FLO}" ${T}/><path d="${rect(W, H)}" ${T}/><path d="${FLO}" fill="#000" opacity=".10"/><path d="${rect(W, H)}" fill="#000" opacity=".22"/>` +
+          `<path d="M2 0 L${W - 2} 0" stroke="#000" stroke-opacity=".25"/>` +
+          poz(oblik === "kl" ? 18 : 12, -70, W - (oblik === "kl" ? 36 : 24), 320, m, -34) +
+          ivica(FR) + `<path d="${FR}" ${T}/>` + svetlo(FR) +
+          `<path d="M4 256 L${m} ${oblik === "kl" ? 127 : 117} L${W - 4} 256" fill="none" stroke="#000" stroke-opacity=".2" stroke-width=".8"/>`;
+      }
+    } else {
+      const SQ = "M0 0 L108 0 A22 22 0 0 0 152 0 L260 0 L260 260 L0 260 Z";
+      const ivic = `<path d="M1 .8 L108 .8 M152 .8 L259 .8" stroke="#000" stroke-opacity=".18"/>`;
+      if (pogled === "z") { vb = "-14 -14 288 294"; body = senka(SQ) + `<path d="${SQ}" ${T}/>` + svetlo(SQ) + ivic; }
+      else { vb = "-14 -110 288 390"; body = poz(10, -96, 240, 240, 130, -62) + senka(SQ) + `<path d="${SQ}" ${T}/>` + svetlo(SQ) + ivic; }
+    }
+    return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${OBLICI[oblik].ime}, ${boja.naziv}"${opts.cls ? ` class="${opts.cls}"` : ""}>
+      <defs>
+        <pattern id="${id}t" patternUnits="userSpaceOnUse" width="${t.w}" height="${t.h}"><image href="${t.src}" width="${t.w}" height="${t.h}" preserveAspectRatio="none"/></pattern>
+        <linearGradient id="${id}l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+        <filter id="${id}s" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#3a2a22" flood-opacity=".22"/></filter>
+        <filter id="${id}i" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000" flood-opacity=".32"/></filter>
+      </defs>${body}</svg>`;
+  }
+
+  // kružići boja po grupama; izabrani = naziv boje (ili null)
+  function kruzici(izabrani) {
+    return GRUPE.map(g => `<div class="km-grupa"><div class="km-gl"><b>${g.papir}</b> ${g.opis}</div><div class="km-boje">` +
+      g.boje.map(b => { const n = naziv(g, b); return `<button type="button" class="km-b${n === izabrani ? " on" : ""}" data-km="${n}" title="${b[0]}" aria-label="${n}" aria-pressed="${n === izabrani}" style="--b:${b[1]};background-image:url(${TEX[g.tex].src})"></button>`; }).join("") +
+      `</div></div>`).join("");
+  }
+
+  window.KovModel = { GRUPE, OBLICI, IZ_CENOVNIKA, sve, nadji, svg, kruzici, svetla };
+})();

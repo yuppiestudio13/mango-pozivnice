@@ -14,9 +14,9 @@ window.CENOVNIK = {
     { id: "350",   name: "350g papir",      note: "gladak, čisto beo · 350 g", price: 60,  duplex: 20 },
     { id: "hrap",  name: "Hrapavi papir",   note: "reljefna površina, struktura se oseća pod prstima · 320 g", price: 80,  duplex: 20 },
     { id: "sedef", name: "Sedefasti papir", note: "nežno presijava na svetlu, kao biser · 285 g", price: 80,  duplex: 20 },
-    // foliotisak ide samo na 350g papir sa mat štampom; cena uključuje papir
-    { id: "folio", name: "Foliotisak",      note: "350g papir, mat štampa + zlatna, rose gold, srebrna ili crvena folija", price: 130, duplex: 30 },
-    { id: "pasos", name: "Boarding pass / pasoš", note: "350g papir + mat štampa + foliotisak", price: 200, duplex: null, minQty: 40 },
+    // foliotisak ide samo na 350g papir sa mat laminacijom; cena uključuje papir i laminaciju
+    { id: "folio", name: "Foliotisak",      note: "350g papir, mat laminacija + zlatna, rose gold, srebrna ili crvena folija", price: 130, duplex: 30 },
+    { id: "pasos", name: "Boarding pass / pasoš", note: "350g papir + mat laminacija + foliotisak", price: 200, duplex: null, minQty: 40 },
   ],
   // group = može samo jedno iz grupe; needs = ide samo uz drugi dodatak; papir = samo uz taj papir (digitalna štampa);
   // pasos = samo uz boarding pass / pasoš (uz njih ne idu ostali dodaci); uzKov = samo kad je izabrana koverta; bezKov = isključuje kovertu (i obrnuto); klise = jednokratna izrada klišea

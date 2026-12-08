@@ -525,7 +525,7 @@ function renderFoil() {
   if (!on) return;
   $("oFoil").textContent = FOLIJE[foil].naziv;
   $("foilNote").textContent = all ? "Sav tekst i crtež štampaju se folijom." + (T.papir ? ` Papir: ${T.papir}.` : "")
-    : "U foliji su samo tekstovi koje označite: kliknite tekst, pa „Ovaj tekst ide u foliotisak“. Papir: 350g, mat štampa.";
+    : "U foliji su samo tekstovi koje označite: kliknite tekst, pa „Ovaj tekst ide u foliotisak“. Papir: 350g sa mat laminacijom.";
   $("foilSw").innerHTML = (T.folija ? T.folija.boje : Object.keys(FOLIJE)).map(k => `<button class="sw foil" style="background:${FOLIJE[k].sjaj}" data-f="${k}" aria-label="${FOLIJE[k].naziv}" title="${FOLIJE[k].naziv}" aria-pressed="${k === foil}"></button>`).join("");
 }
 $("foilSw").addEventListener("click", e => {
@@ -542,7 +542,7 @@ const papir = id => CEN.papers.find(x => x.id === id);
 const dodatak = id => CEN.extras.find(x => x.id === id);
 const PAPIRI = ["350", "hrap", "sedef"];
 const OSTALO = ["mat", "kzt", "kbl", "paus", "pecat", "avion", "vez"];
-const isPasos = () => !!baseOf().folija;   // pasoš/boarding: uvek 350g, mat štampa i foliotisak
+const isPasos = () => !!baseOf().folija;   // pasoš/boarding: uvek 350g, mat laminacija i foliotisak
 const din = n => Math.round(n).toLocaleString("sr-RS") + " din";
 let pr = null;
 function validPr(t, v) {
@@ -579,7 +579,7 @@ const exOk = id => isPasos() ? SAMO_PASOS.includes(id) && (id !== "vez" || pr.ex
 const dvostrana = () => !isPasos() && T.strane.filter(s => s.mm[0] === T.strane[0].mm[0] && s.mm[1] === T.strane[0].mm[1]).length > 1;
 const curPapir = () => isPasos() ? papir("pasos") : pr.st === "fol" ? papir("folio") : papir(pr.pap);
 const minQty = () => curPapir().minQty || CEN.minQty;
-const stampaNaziv = () => isPasos() ? "Pasoš: 350g papir, mat štampa + foliotisak" : pr.st === "fol" ? "350g papir, mat štampa + foliotisak" : papir(pr.pap).name + ", digitalna štampa";
+const stampaNaziv = () => isPasos() ? "Pasoš: 350g papir, mat laminacija + foliotisak" : pr.st === "fol" ? "350g papir, mat laminacija + foliotisak" : papir(pr.pap).name + ", digitalna štampa";
 function cena() {
   const P = curPapir(), q = Math.max(pr.q, minQty()), rows = [];
   rows.push({ n: stampaNaziv(), u: P.price, t: P.price * q });
@@ -629,9 +629,9 @@ function renderCfg() {
   // štampa
   const dup = dvostrana() ? `<p class="cfg-hint">Prednja i zadnja strana: dvostrana štampa +${papir("350").duplex} din/kom, uz foliotisak +${papir("folio").duplex} din/kom.</p>` : "";
   $("cPrint").innerHTML = (pasos
-    ? ch("radio", "cst", "fol", true, "Mat štampa + foliotisak", "Uvek uz pasoš pozivnice: sav tekst i crtež su u foliji.", "uključeno")
+    ? ch("radio", "cst", "fol", true, "Foliotisak + mat laminacija", "Uvek uz pasoš pozivnice: sav tekst i crtež su u foliji.", "uključeno")
     : ch("radio", "cst", "dig", pr.st === "dig", "Digitalna štampa", "Štampa u boji, tekst u boji koju ste izabrali.", "uključeno") +
-      ch("radio", "cst", "fol", pr.st === "fol", "Mat štampa + foliotisak", "Izabrani tekst se otiskuje folijom koja sija. Samo na 350g papiru.", `+${papir("folio").price - papir("350").price} din/kom`)) + dup;
+      ch("radio", "cst", "fol", pr.st === "fol", "Foliotisak + mat laminacija", "Izabrani tekst se otiskuje folijom koja sija. Samo na 350g papiru, mat laminacija je uključena.", `+${papir("folio").price - papir("350").price} din/kom`)) + dup;
   $("cFoil").hidden = !fol;
   if (fol) {
     const boje = pasos ? baseOf().folija.boje : Object.keys(FOLIJE), cur = foil || pr.fb;
@@ -684,7 +684,7 @@ let mockKey = "", mockRun = 0, mockT = 0, mockAnim = 0, mockTouch = 0;
 function renderMock() {
   const card = $("cMockCard"); if (!card || !pr || !dlg.open) return;
   const fol = isPasos() || pr.st === "fol", pap = fol ? "350" : pr.pap;
-  const mat = !fol && pap === "350" && pr.ex.includes("mat") ? "1" : "";   // mat laminacija: bez odsjaja
+  const mat = fol || (pap === "350" && pr.ex.includes("mat")) ? "1" : "";   // mat laminacija (uz foliju uvek): bez odsjaja
   card.dataset.pap = pap; card.dataset.mat = mat;
   const zi = $("cMock").querySelector(".m-zoom-in"); if (zi) { zi.dataset.pap = pap; zi.dataset.mat = mat; }
   $("cMockName").textContent = (isPasos() ? "Pasoš · 350g papir" : MOCK_PAP[pap]) + (fol && foil ? ` + foliotisak, ${FOLIJE[foil].naziv.toLowerCase()}` : ", digitalna štampa") + (mat ? " + mat laminacija" : "");

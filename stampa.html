@@ -98,7 +98,7 @@
           <legend><span>Korak 2</span>Vrsta štampe</legend>
           <div class="choices" id="printChoices">
             <div class="choice"><input type="radio" name="Vrsta štampe" id="pr-obicna" value="Štampa u boji" checked><label for="pr-obicna"><b>Štampa u boji</b><small>na papiru koji izaberete</small><em>od 60 din</em></label></div>
-            <div class="choice"><input type="radio" name="Vrsta štampe" id="pr-folio" value="Foliotisak"><label for="pr-folio"><b>Foliotisak</b><small>mat štampa + folija</small><em>130 din</em></label></div>
+            <div class="choice"><input type="radio" name="Vrsta štampe" id="pr-folio" value="Foliotisak"><label for="pr-folio"><b>Foliotisak</b><small>mat laminacija + folija</small><em>130 din</em></label></div>
           </div>
           <div id="paperBox">
             <p class="hint">Papir</p>
@@ -252,7 +252,7 @@ function ui(){
   $('chkBack').classList.toggle('hide', !isDuplex());
   $('kovColorF').classList.toggle('hide', !$('ex-kov').checked);
   $('sealColorF').classList.toggle('hide', !$('ex-pecat').checked);
-  // dodatna mat štampa: samo štampa u boji na 350g papiru
+  // mat laminacija: samo štampa u boji na 350g papiru
   const matOk = !isFoil() && $('pa-350').checked;
   $('matChoice').classList.toggle('hide', !matOk); if(!matOk) $('ex-mat').checked = false;
 }

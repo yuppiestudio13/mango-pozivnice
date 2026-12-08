@@ -25,7 +25,7 @@ window.SABLONI = [
     naziv: "Boarding roza",
     kategorija: "Pasoš · rođendani, punoletstva i venčanja",
     grupe: ["boarding", "punoletstva", "rodjendani", "vencanja"],
-    papir: "350g, mat štampa",
+    papir: "350g, mat laminacija",
     // Stari nacrti (pre 2026-11-05) su imali zamenske fontove; editor ih pri otvaranju prebacuje na originalne.
     // [novi font, odnos veličine] se koristi samo kad se polje ne može upariti sa poljem iz šablona.
     zameneFontova: { "Crimson Pro": ["Scientia", 0.89], "Ms Madi": ["Retro Signature", 1.13] },

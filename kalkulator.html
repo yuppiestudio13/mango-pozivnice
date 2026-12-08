@@ -151,9 +151,9 @@
   </div>
 </footer>
 
-<script src="js/cenovnik.js?v=15"></script>
+<script src="js/cenovnik.js?v=16"></script>
 <script src="js/narudzbine.js?v=4"></script>
-<script src="sabloni/sabloni.js?v=16"></script>
+<script src="sabloni/sabloni.js?v=17"></script>
 <script src="sabloni/uvoz.js?v=8"></script>
 <script src="sabloni/uvoz-magnific.js?v=5"></script>
 <script src="sabloni/uvoz-rodjendani.js?v=4"></script>
@@ -223,7 +223,7 @@ function refreshExtras(){
     if(!ok && state.extras.has(x.id)){ state.extras.delete(x.id); if(x.group==="kov" && !pas && !state.extras.has("paus")) state.extras.add(curFormat().kov[0]); }
     box.disabled = !ok; box.closest(".choice").hidden = !ok;
   });
-  // dodatna mat štampa samo uz izabrani papir; zlatotisak/blindruk na koverti samo kad ima koverte
+  // mat laminacija samo uz izabrani papir; zlatotisak/blindruk na koverti samo kad ima koverte
   CONFIG.extras.filter(x=>x.papir).forEach(x=>{
     const ok = state.paper===x.papir, box = $(`extra-${x.id}`);
     if(!ok) state.extras.delete(x.id);

@@ -99,7 +99,7 @@
 
   // dodaje otisak u SVG koji vrati KovModel.svg(oblik, pogled, boja)
   function dodaj(svgStr, oblik, pogled, boja, o) {
-    if (!o || o.obr === "bez" || boja.g.plis || !MESTO[oblik]) return svgStr;
+    if (!o || o.obr === "bez" || (boja.g.plis && o.obr === "blindi") || !MESTO[oblik]) return svgStr;   // pliš: zlatotisak i blindruk utisnut, istisnut ne
     if (pogled === "o" && oblik !== "kd" && oblik !== "kv") return svgStr;   // otvoren preklop: otisak je sa spoljne strane
     const m = svgStr.match(/id="(km\d+t)"/), [x, y, k, maxH] = MESTO[oblik], v = o.vel || 30;
     return svgStr.replace(/<\/svg>\s*$/, `<g transform="translate(${x} ${y})"><g class="ko-c" data-w="${v * k}" data-h="${Math.min(v, maxH) * k}">${grupa(o, boja.hex, m && m[1])}</g></g></svg>`);

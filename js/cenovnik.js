@@ -5,9 +5,9 @@
 window.CENOVNIK = {
   minQty: 30,                     // važi za sve, osim ako papir ima svoj minQty (pasoš = 40)
   formats: [            // kov = koja koverta ide uz format; pasos = format samo za boarding pass / pasoš
-    { id: "125", name: "12,5 × 16,5 cm", note: "uspravna, koverta 13 × 17 cm", price: 0, kov: ["kov13", "kov13r", "kov13d", "kovplis", "kovstamp"] },
-    { id: "150", name: "15 × 15 cm",     note: "kvadratna, koverta 15 × 15 cm", price: 0, kov: ["kov15", "kov15v"] },
-    { id: "165", name: "16,5 × 12,5 cm", note: "položena, koverta 13 × 17 cm", price: 0, kov: ["kov13", "kov13r", "kov13d", "kovplis", "kovstamp"], kalk: false },   // kalk: false = ne nudi se u kalkulatoru (ostaje za položene šablone u editoru)
+    { id: "125", name: "12,5 × 16,5 cm", note: "uspravna, koverta 13 × 17 cm", price: 0, kov: ["kov13", "kov13r", "kov13d", "kovplis", "kovplis13r", "kovplis13d", "kovstamp"] },
+    { id: "150", name: "15 × 15 cm",     note: "kvadratna, koverta 15 × 15 cm", price: 0, kov: ["kov15", "kov15v", "kovplis15", "kovplis15v"] },
+    { id: "165", name: "16,5 × 12,5 cm", note: "položena, koverta 13 × 17 cm", price: 0, kov: ["kov13", "kov13r", "kov13d", "kovplis", "kovplis13r", "kovplis13d", "kovstamp"], kalk: false },   // kalk: false = ne nudi se u kalkulatoru (ostaje za položene šablone u editoru)
     { id: "pas", name: "Pasoš 15 × 12 cm + karta 17 × 7 cm", note: "korica pasoša i boarding karta, bez koverte", price: 0, kov: [], pasos: true },   // samo uz papir „Boarding pass / pasoš”
   ],
   papers: [              // duplex = doplata za dvostranu štampu (null = nije moguće / uključeno)
@@ -27,11 +27,15 @@ window.CENOVNIK = {
     { id: "kov13r", name: "Koverta 13 × 17 cm, ravan preklop", note: "uzak preklop sa kosim stranama, boja po želji", price: 50, group: "kov" },
     { id: "kov13d", name: "Koverta 13 × 17 cm, na vađenje", note: "džep bez preklopa, pozivnica se izvlači, boja po želji", price: 50, group: "kov" },
     { id: "kovplis", name: "Plišana koverta 13 × 17 cm", note: "somotska, 41 boja", price: 120, group: "kov" },
+    { id: "kovplis13r", name: "Plišana koverta 13 × 17 cm, ravan preklop", note: "somotska, 41 boja", price: 120, group: "kov" },
+    { id: "kovplis13d", name: "Plišana koverta 13 × 17 cm, na vađenje", note: "somotska, 41 boja", price: 120, group: "kov" },
+    { id: "kovplis15", name: "Plišana koverta 15 × 15 cm", note: "somotska, 41 boja", price: 120, group: "kov" },
+    { id: "kovplis15v", name: "Plišana koverta 15 × 15 cm, na vađenje", note: "somotska, 41 boja", price: 120, group: "kov" },
     { id: "kovstamp", name: "Štampana koverta 13 × 17 cm", note: "sa šarom, npr. tačkice (koverta 40 + štampa 50 din)", price: 90, group: "kov" },
     { id: "kov15",  name: "Koverta 15 × 15 cm",     note: "standardno pismo, boja po želji", price: 50, group: "kov" },
     { id: "kov15v", name: "Koverta 15 × 15 cm, na vađenje", note: "pozivnica se izvlači, boja po želji", price: 50, group: "kov" },
     { id: "kzt",    name: "Zlatotisak inicijala na koverti", note: "opciono, naplaćuje se posebno: kliše 4800 din jednom + 40 din po koverti", price: 40, klise: 4800, uzKov: true },
-    { id: "kbl",    name: "Blindruk na koverti",    note: "opciono, utisnut ili istisnut, naplaćuje se posebno: kliše 4800 din jednom + 40 din po koverti", price: 40, klise: 4800, uzKov: true },
+    { id: "kbl",    name: "Blindruk na koverti",    note: "opciono, utisnut ili istisnut (na plišu samo utisnut), naplaćuje se posebno: kliše 4800 din jednom + 40 din po koverti", price: 40, klise: 4800, uzKov: true },
     { id: "pecat",  name: "Voštani pečat",          note: "boja i motiv po izboru", price: 30 },
     { id: "paus",   name: "Paus papir omot",        note: "providni omot oko pozivnice, ide umesto koverte", price: 50, bezKov: true },
     { id: "avion",  name: "Akrilni zlatni aviončić", note: "Dobijate zlatne akrilne aviončiće i konopčiće, a pozivnice povezujete sami. Samo uz boarding pass / pasoš.", price: 30, pasos: true },

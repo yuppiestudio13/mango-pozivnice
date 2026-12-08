@@ -659,7 +659,7 @@ function renderCfg() {
     const B = KovModel.nadji(pr.kb);
     $("cKovBoje").innerHTML = KovModel.kruzici(B && B.naziv, KovModel.grupeZa(pr.kov));
     $("cKovIme").textContent = B ? B.naziv : pr.kb.trim() || "izaberite boju";
-    $("cKovPrev").innerHTML = KovModel.svg(kOb, "z", B || KovModel.sve.find(x => pr.kov === "kovplis" ? x.g.id === "plis" && x.ime === "Kraljevsko plava" : x.g.id === "dali" && x.ime === "Krem"));
+    $("cKovPrev").innerHTML = KovModel.svg(kOb, "z", B || KovModel.sve.find(x => String(pr.kov).startsWith("kovplis") ? x.g.id === "plis" && x.ime === "Kraljevsko plava" : x.g.id === "dali" && x.ime === "Krem"));
     $("cKovPrev").classList.toggle("bez", !B);
   }
   if (document.activeElement !== $("cKovColor")) $("cKovColor").value = pr.kb;

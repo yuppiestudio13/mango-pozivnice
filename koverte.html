@@ -142,10 +142,10 @@
     <div class="reveal">
       <div class="eyebrow" style="color:var(--gold-2)">Somotski dodir</div>
       <h2 class="h-lg">Plišane <em>koverte</em></h2>
-      <p class="lead">Meka somotska tekstura koju gosti odmah primete pod prstima. Najlepše izgledaju sa monogramom u zlatotisku ili srebrotisku.</p>
+      <p class="lead">Meka somotska tekstura koju gosti odmah primete pod prstima. Najlepše izgledaju sa inicijalima u zlatotisku ili utisnutom blindruku.</p>
       <ul class="feats" style="border-color:rgba(228,207,159,.2)">
-        <li style="border-color:rgba(228,207,159,.2);color:#b9c4bb"><div><b style="color:var(--ivory)">120 din po komadu</b> za 13 × 17 cm, 41 boja. Ostali oblici koverti od pliša na upit.</div></li>
-        <li style="border-color:rgba(228,207,159,.2);color:#b9c4bb"><div><b style="color:var(--ivory)">Monogram na preklopu.</b> Zlatna ili srebrna folija.</div></li>
+        <li style="border-color:rgba(228,207,159,.2);color:#b9c4bb"><div><b style="color:var(--ivory)">120 din po komadu</b>, svi oblici koverti, 41 boja.</div></li>
+        <li style="border-color:rgba(228,207,159,.2);color:#b9c4bb"><div><b style="color:var(--ivory)">Inicijali na preklopu.</b> Zlatna, srebrna, rose gold ili crvena folija, ili utisnut blindruk.</div></li>
       </ul>
     </div>
   </div>
@@ -242,17 +242,18 @@ document.querySelectorAll('[role=tablist]').forEach(list=>{
   tabs.forEach((b,i)=>{b.onclick=()=>pick(b);b.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus()}}});
 });
 </script>
-<script src="js/koverte-model.js?v=10"></script>
-<script src="js/koverte-otisak.js?v=4"></script>
+<script src="js/koverte-model.js?v=11"></script>
+<script src="js/koverte-otisak.js?v=5"></script>
 <script>
 (function(){
   const K=KovModel, CENE={kl:40,kr:50,kd:50,kp:50,kv:50};
   const KO=KovOtisak, ot={obr:"bez",stil:"klasicni",a:"M",b:"A",d:"20.06.2027",vel:30};
-  let ob="kl", boja=K.sve[0], obicna=boja, otv=false, korak="oblik";   // pliš: svi oblici; cena poznata samo za klasičnu 13 × 17 (120 din)
+  let ob="kl", boja=K.sve[0], obicna=boja, otv=false, korak="oblik";   // pliš: svi oblici, 120 din
   const $=id=>document.getElementById(id);
-  // pliš: cenu znamo samo za klasičnu 13 × 17; ostali oblici od pliša su na upit
-  const cena=id=>boja.g.plis?(id==="kl"?"120 din":"na upit"):CENE[id]+" din";
+  // pliš: svi oblici po 120 din
+  const cena=id=>(boja.g.plis?120:CENE[id])+" din";
   function crtaj(){
+    if(boja.g.plis&&ot.obr==="blindi")ot.obr="blind";   // na plišu nema istisnutog blindruka
     $("kmSvg").innerHTML=KO.dodaj(K.svg(ob,otv?"o":"z",boja),ob,otv?"o":"z",boja,ot);
     otisak();
     $("kmIme").innerHTML=boja.ime+"<small>"+boja.g.papir+" · "+boja.g.opis+"</small>";
@@ -263,7 +264,7 @@ document.querySelectorAll('[role=tablist]').forEach(list=>{
     $("kkS-oblik").textContent=K.OBLICI[ob].ime+" · "+cena(ob);
     $("kkS-papir").textContent=boja.g.papir+" · "+boja.ime;
     const obr=KO.OBRADE.find(o=>o[0]===ot.obr)[1], st=KO.STILOVI.find(s=>s.id===ot.stil);
-    $("kkS-otisak").textContent=boja.g.plis?"za pliš uskoro":ot.obr==="bez"?"bez otiska (opciono)":obr+" · "+st.ime+" · "+ot.a+" "+ot.b+" · "+ot.vel+" mm";
+    $("kkS-otisak").textContent=ot.obr==="bez"?"bez otiska (opciono)":obr+" · "+st.ime+" · "+ot.a+" "+ot.b+" · "+ot.vel+" mm";
     document.querySelectorAll(".kk").forEach(k=>{const on=k.dataset.k===korak;k.classList.toggle("open",on);k.querySelector(".kk-h").setAttribute("aria-expanded",on)});
     KO.centriraj($("model"));
   }
@@ -285,16 +286,15 @@ document.querySelectorAll('[role=tablist]').forEach(list=>{
   // zlatotisak i blindruk: na preklopu, a kod koverti na vađenje na sredini; za sada samo papirne koverte
   function otisak(){
     const pl=!!boja.g.plis, kd=ob==="kd"||ob==="kv";
-    $("koObr").innerHTML=KO.OBRADE.map(([id,ime])=>'<button type="button" class="ko-o'+(id===ot.obr?' on':'')+'" data-obr="'+id+'" aria-pressed="'+(id===ot.obr)+'"'+(pl?' disabled':'')+'>'+
+    $("koObr").innerHTML=KO.OBRADE.map(([id,ime])=>'<button type="button" class="ko-o'+(id===ot.obr?' on':'')+'" data-obr="'+id+'" aria-pressed="'+(id===ot.obr)+'"'+(pl&&id==="blindi"?' disabled title="Na plišu blindruk može samo utisnut"':'')+'>'+
       (KO.FOLIJE[id]?'<i style="background:'+KO.FOLIJE[id].boja+'"></i>':id==="bez"?'':'<i class="bl"></i>')+ime+'</button>').join("");
-    $("koStil").innerHTML=KO.STILOVI.map(s=>'<button type="button" class="ko-s'+(s.id===ot.stil&&ot.obr!=="bez"?' on':'')+'" data-stil="'+s.id+'"'+(pl?' disabled':'')+'>'+KO.plocica(s.id,ot,boja)+'<b>'+s.ime+'</b><small>'+s.opis+'</small></button>').join("");
+    $("koStil").innerHTML=KO.STILOVI.map(s=>'<button type="button" class="ko-s'+(s.id===ot.stil&&ot.obr!=="bez"?' on':'')+'" data-stil="'+s.id+'"'+'>'+KO.plocica(s.id,ot,boja)+'<b>'+s.ime+'</b><small>'+s.opis+'</small></button>').join("");
     $("koDl").hidden=ot.stil!=="datum";
     $("koVel").innerHTML=[30,40].map(v=>'<button type="button" class="ko-o'+(v===ot.vel?' on':'')+'" data-vel="'+v+'" aria-pressed="'+(v===ot.vel)+'">'+v+' × '+v+' mm</button>').join("");
     KO.centriraj($("model"));
     $("ko").classList.toggle("off",pl);
-    $("koNap").innerHTML=pl?"Probu otiska na plišanim kovertama dodajemo uskoro. Zlatni ili srebrni monogram na plišu radimo, pišite nam.":
-      ot.obr==="bez"?"Izaberite foliju ili blindruk, pa stil inicijala. Otisak je "+(kd?"na sredini koverte.":"na preklopu koverte.")+" Opcioni dodatak: kliše 4800 din jednom, zatim 40 din po koverti.":
-      (kd?"Otisak je na sredini koverte. ":"Otisak je na preklopu koverte. ")+(otv&&!kd?"Zatvorite kovertu da biste ga videli. ":"")+"Ceo otisak staje u kvadrat "+ot.vel+" × "+ot.vel+" mm"+(ob==="kr"?" (na ravnom preklopu najviše 24 mm visine)":"")+". Kliše 4800 din jednom, zatim 40 din po koverti. Pre izrade vam šaljemo pripremu na odobrenje.";
+    $("koNap").innerHTML=(pl?"Na plišu blindruk može samo utisnut. ":"")+(ot.obr==="bez"?"Izaberite foliju ili blindruk, pa stil inicijala. Otisak je "+(kd?"na sredini koverte.":"na preklopu koverte.")+" Opcioni dodatak: kliše 4800 din jednom, zatim 40 din po koverti.":
+      (kd?"Otisak je na sredini koverte. ":"Otisak je na preklopu koverte. ")+(otv&&!kd?"Zatvorite kovertu da biste ga videli. ":"")+"Ceo otisak staje u kvadrat "+ot.vel+" × "+ot.vel+" mm"+(ob==="kr"?" (na ravnom preklopu najviše 24 mm visine)":"")+". Kliše 4800 din jednom, zatim 40 din po koverti. Pre izrade vam šaljemo pripremu na odobrenje.");
   }
   $("koObr").onclick=e=>{const b=e.target.closest("[data-obr]");if(b){ot.obr=b.dataset.obr;if(ot.obr!=="bez")otv=otv&&(ob==="kd"||ob==="kv");crtaj()}};
   $("koStil").onclick=e=>{const b=e.target.closest("[data-stil]");if(b){ot.stil=b.dataset.stil;if(ot.obr==="bez")ot.obr="zlato";if(ob!=="kd"&&ob!=="kv")otv=false;crtaj()}};

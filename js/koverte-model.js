@@ -34,13 +34,13 @@
       ["Braon", "#3b2d26", "Plike Brown No 127"], ["Crvena", "#a8121f", "Plike Red No 120"], ["Bordo", "#6c1520", "Plike Bordeaux No 121"],
       ["Teget", "#2a2742", "Plike Blue No 124"], ["Tamnozelena", "#1b4639", "Plike Green No 123"], ["Crna", "#1c1c1c", "Plike Black No 130"]] },
     { id: "ee", papir: "Karton u boji", stari: "Fabriano Elle Erre", opis: "blago teksturisan · 220 g", tex: "filc", boje: [
-      ["Bela", "#ececec", "Fabriano Elle Erre Bianco"], ["Inje", "#e9e9e9", "Fabriano Elle Erre Brina"], ["Slonovača", "#dfd3c9", "Fabriano Elle Erre Avorio"], ["Krem", "#decbb4", "Fabriano Elle Erre Panna"],
-      ["Svetlo žuta", "#eeda80", "Fabriano Elle Erre Onice"], ["Limun žuta", "#eedb43", "Fabriano Elle Erre Cedro"], ["Žuta", "#f0dc06", "Fabriano Elle Erre Giallo"], ["Oker", "#e5a72b", "Fabriano Elle Erre Avana"],
-      ["Narandžasto-žuta", "#e3951c", "Fabriano Elle Erre Aragosta"], ["Narandžasta", "#de8030", "Fabriano Elle Erre Arancio"], ["Pečena zemlja", "#bf6c0d", "Fabriano Elle Erre Terra bruciata"], ["Braon", "#8c641a", "Fabriano Elle Erre Marrone"],
+      ["Bela", "#ececec", "Fabriano Elle Erre Bianco"], ["Krem", "#decbb4", "Fabriano Elle Erre Panna"],
+      ["Svetlo žuta", "#eeda80", "Fabriano Elle Erre Onice"], ["Oker", "#e5a72b", "Fabriano Elle Erre Avana"],
+      ["Narandžasta", "#de8030", "Fabriano Elle Erre Arancio"], ["Pečena zemlja", "#bf6c0d", "Fabriano Elle Erre Terra bruciata"], ["Braon", "#8c641a", "Fabriano Elle Erre Marrone"],
       ["Svetlo roze", "#e3c1d1", "Fabriano Elle Erre Rosa"], ["Roze", "#d992b5", "Fabriano Elle Erre Fucsia"], ["Crvena", "#d74854", "Fabriano Elle Erre Rosso"], ["Trešnja", "#ce2e36", "Fabriano Elle Erre Ciliegia"],
       ["Ljubičasta", "#91649c", "Fabriano Elle Erre Viola"], ["Svetloplava", "#aacfe2", "Fabriano Elle Erre Celeste"], ["Nebo plava", "#3db1d8", "Fabriano Elle Erre Cielo"], ["Azurna", "#019dd4", "Fabriano Elle Erre Azzurro"],
       ["Plava", "#275ca0", "Fabriano Elle Erre Bleu"], ["Grašak zelena", "#9dbc5d", "Fabriano Elle Erre Verde pisello"], ["Zelena", "#7aaf43", "Fabriano Elle Erre Verde"], ["Maslinasta", "#63702c", "Fabriano Elle Erre Verdone"],
-      ["Biserno siva", "#d1d8dc", "Fabriano Elle Erre Perla"], ["Svetlo siva", "#b0afab", "Fabriano Elle Erre China"], ["Gvozdeno siva", "#586068", "Fabriano Elle Erre Ferro"], ["Crna", "#2d2d2d", "Fabriano Elle Erre Nero"]] },
+      ["Svetlo siva", "#b0afab", "Fabriano Elle Erre China"], ["Gvozdeno siva", "#586068", "Fabriano Elle Erre Ferro"], ["Crna", "#2d2d2d", "Fabriano Elle Erre Nero"]] },
     { id: "plis", papir: "Pliš", stari: "Pliš", opis: "somotska, meka površina · 120 din, svi oblici", tex: "plis", plis: true, boje: [
       ["Bela", "#fffce9", "Pliš Fidji 115"], ["Breskva", "#efc594", "Pliš Coquillage 23"], ["Stara roze", "#ce8767", "Pliš Pink 31"], ["Lila", "#bb9db5", "Pliš Mauve 53"], ["Ljubičasta", "#582d71", "Pliš Pervenche 55"],
       ["Malina", "#a01c36", "Pliš Fushia 51"], ["Crvena", "#c21d22", "Pliš Pivoine 48"], ["Tamnocrvena", "#9c1a1d", "Pliš Tomate 16"], ["Cigla crvena", "#ad2e1c", "Pliš Chine 10"],

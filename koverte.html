@@ -242,7 +242,7 @@ document.querySelectorAll('[role=tablist]').forEach(list=>{
   tabs.forEach((b,i)=>{b.onclick=()=>pick(b);b.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus()}}});
 });
 </script>
-<script src="js/koverte-model.js?v=15"></script>
+<script src="js/koverte-model.js?v=16"></script>
 <script src="js/koverte-otisak.js?v=5"></script>
 <script>
 (function(){

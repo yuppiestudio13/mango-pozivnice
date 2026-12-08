@@ -15,25 +15,25 @@
   // Pliš: boje sa naše fotografije palete dobavljača (Ecume 24 nemamo); tamne su posvetljene jer ih je blic „pojeo”,
   // a Ocean 50 i Forest 125 su uzete sa naših fotografija gotovih plišanih koverti.
   const GRUPE = [
-    { id: "dali", papir: "Hrapavi", stari: ["Dalí", "Filcani"], opis: "filcana površina · 200 g", tex: "filc", boje: [
+    { id: "dali", papir: "Hrapavi", stari: ["Dalí", "Filcani"], opis: "reljefna površina, struktura se oseća pod prstima · 200 g", tex: "filc", boje: [
       ["Bordo", "#80343d", "Dalí Bordeaux No 12"], ["Crvena", "#aa2e3d", "Dalí Rosso"], ["Teget", "#30374f", "Dalí Blumarino"], ["Crna", "#2f2c2b", "Dalí Nero"],
       ["Ledeno siva", "#d6d7db", "Dalí Ghiaccio"], ["Krem", "#f6f0d8", "Dalí Camoscio"], ["Bela", "#f3f3f5", "Dalí Candido"]] },
-    { id: "sd", papir: "Sedefasti", stari: "Stardream", opis: "biserni sjaj · 120 g", tex: "biser", sjaj: true, boje: [
+    { id: "sd", papir: "Sedefasti", stari: "Stardream", opis: "nežno presijava na svetlu, kao biser, svečan i elegantan · 120 g", tex: "biser", sjaj: true, boje: [
       ["Biserno bela", "#f1efea", "Stardream Crystal No 88"], ["Topla bela", "#e8e1d1", "Stardream Quartz No 91"], ["Šampanj", "#e2d5b9", "Stardream Opal No 92"],
       ["Breskva", "#f0d3b8", "Stardream Coral No 102"], ["Puder roze", "#eab3b6", "Stardream Rose Quartz No 103"], ["Ciklama", "#b3416a", "Stardream Azalea No 106"],
       ["Lavanda", "#9a89c2", "Stardream Amethyst No 104"], ["Plava", "#8199cf", "Stardream Vista No 112"], ["Tamnoplava", "#2f4659", "Stardream Lapislazuli No 114"],
       ["Zelena", "#74903e", "Stardream Fairway No 111"], ["Zlatna", "#c99a3a", "Stardream Gold No 95"], ["Antik zlatna", "#8f6d2b", "Stardream Antique Gold No 100"],
       ["Bronzana", "#4c3726", "Stardream Bronze No 101"], ["Srebrna", "#b0aeab", "Stardream Silver No 108"], ["Grafit", "#3a3a3f", "Stardream Onyx No 116"]] },
-    { id: "art", papir: "Sa teksturom", stari: ["Artelibris", "Platneni"], opis: "fina tekstura platna · 120 g", tex: "art", boje: [
+    { id: "art", papir: "Sa teksturom", stari: ["Artelibris", "Platneni"], opis: "fina tekstura papira, sitne šare · 120 g", tex: "art", boje: [
       ["Bela", "#efe9dc", "Artelibris Bianco No 67"], ["Crvena", "#a81c24", "Artelibris Rosso No 69"], ["Tamnocrvena", "#7d1220", "Artelibris Fragola No 70"],
       ["Braon", "#44311f", "Artelibris Caffè No 75"], ["Dimno siva", "#5a585c", "Artelibris Fumo No 76"], ["Crna", "#2b2926", "Artelibris Nero No 77"],
       ["Tamnozelena", "#2a5a44", "Artelibris Verde No 72"]] },
-    { id: "flora", papir: "Prirodni sa vlaknima", stari: "Flora", opis: "vidljiva biljna vlakna · 130 g", tex: "flora", boje: [
+    { id: "flora", papir: "Prirodni sa vlaknima", stari: "Flora", opis: "sa vidljivim vlaknima biljaka, prirodan izgled i svaki list drugačiji · 130 g", tex: "flora", boje: [
       ["Prirodno siva", "#dcd8cc", "Flora Anice No 51"], ["Slonovača", "#dfd2b2", "Flora Avorio No 53"], ["Kraft bež", "#bca97c", "Flora Tabacco No 54"]] },
-    { id: "plike", papir: "Plike", stari: ["Plike", "Baršunasti"], opis: "baršunasto meka, gumirana površina · 140 g", tex: null, boje: [
+    { id: "plike", papir: "Plike", stari: ["Plike", "Baršunasti"], opis: "luksuzan mat papir, boje bez odsjaja · 140 g", tex: null, boje: [
       ["Braon", "#3b2d26", "Plike Brown No 127"], ["Crvena", "#a8121f", "Plike Red No 120"], ["Bordo", "#6c1520", "Plike Bordeaux No 121"],
       ["Teget", "#2a2742", "Plike Blue No 124"], ["Tamnozelena", "#1b4639", "Plike Green No 123"], ["Crna", "#1c1c1c", "Plike Black No 130"]] },
-    { id: "ee", papir: "Karton u boji", stari: "Fabriano Elle Erre", opis: "blago teksturisan · 220 g", tex: "filc", boje: [
+    { id: "ee", papir: "Karton u boji", stari: "Fabriano Elle Erre", opis: "čvrst papir u živim bojama, blago teksturisan · 220 g", tex: "filc", boje: [
       ["Bela", "#ececec", "Fabriano Elle Erre Bianco"], ["Krem", "#decbb4", "Fabriano Elle Erre Panna"],
       ["Svetlo žuta", "#eeda80", "Fabriano Elle Erre Onice"], ["Oker", "#e5a72b", "Fabriano Elle Erre Avana"],
       ["Narandžasta", "#de8030", "Fabriano Elle Erre Arancio"], ["Pečena zemlja", "#bf6c0d", "Fabriano Elle Erre Terra bruciata"], ["Braon", "#8c641a", "Fabriano Elle Erre Marrone"],
@@ -41,7 +41,7 @@
       ["Ljubičasta", "#91649c", "Fabriano Elle Erre Viola"], ["Svetloplava", "#aacfe2", "Fabriano Elle Erre Celeste"], ["Nebo plava", "#3db1d8", "Fabriano Elle Erre Cielo"], ["Azurna", "#019dd4", "Fabriano Elle Erre Azzurro"],
       ["Plava", "#275ca0", "Fabriano Elle Erre Bleu"], ["Grašak zelena", "#9dbc5d", "Fabriano Elle Erre Verde pisello"], ["Zelena", "#7aaf43", "Fabriano Elle Erre Verde"], ["Maslinasta", "#63702c", "Fabriano Elle Erre Verdone"],
       ["Svetlo siva", "#b0afab", "Fabriano Elle Erre China"], ["Gvozdeno siva", "#586068", "Fabriano Elle Erre Ferro"], ["Crna", "#2d2d2d", "Fabriano Elle Erre Nero"]] },
-    { id: "plis", papir: "Pliš", stari: "Pliš", opis: "somotska, meka površina · 120 din, svi oblici", tex: "plis", plis: true, boje: [
+    { id: "plis", papir: "Pliš", stari: "Pliš", opis: "somotska, meka površina", tex: "plis", plis: true, boje: [
       ["Bela", "#fffce9", "Pliš Fidji 115"], ["Breskva", "#efc594", "Pliš Coquillage 23"], ["Stara roze", "#ce8767", "Pliš Pink 31"], ["Lila", "#bb9db5", "Pliš Mauve 53"], ["Ljubičasta", "#582d71", "Pliš Pervenche 55"],
       ["Malina", "#a01c36", "Pliš Fushia 51"], ["Crvena", "#c21d22", "Pliš Pivoine 48"], ["Tamnocrvena", "#9c1a1d", "Pliš Tomate 16"], ["Cigla crvena", "#ad2e1c", "Pliš Chine 10"],
       ["Bordo", "#5a1219", "Pliš Bordeaux"], ["Limun žuta", "#fcd61c", "Pliš Lemon 161"], ["Narandžasta", "#ef5a14", "Pliš Orange 163"], ["Rđa", "#86301a", "Pliš Rouille 05"],

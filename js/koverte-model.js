@@ -29,7 +29,7 @@
       ["Ljubičasta", "#91649c"], ["Svetloplava", "#aacfe2"], ["Nebo plava", "#3db1d8"], ["Azurna", "#019dd4"],
       ["Plava", "#275ca0"], ["Grašak zelena", "#9dbc5d"], ["Zelena", "#7aaf43"], ["Maslinasta", "#63702c"],
       ["Biserno siva", "#d1d8dc"], ["Svetlo siva", "#b0afab"], ["Gvozdeno siva", "#586068"], ["Crna", "#2d2d2d"]] },
-    { id: "plis", papir: "Pliš", opis: "somotska, meka površina · samo klasična 13 × 17 cm, 120 din", tex: "plis", plis: true, boje: [
+    { id: "plis", papir: "Pliš", opis: "somotska, meka površina · 13 × 17 cm 120 din, ostali oblici na upit", tex: "plis", plis: true, boje: [
       ["Bela", "#fffce9", "Fidji 115"], ["Breskva", "#efc594", "Coquillage 23"], ["Stara roze", "#ce8767", "Pink 31"], ["Lila", "#bb9db5", "Mauve 53"], ["Ljubičasta", "#582d71", "Pervenche 55"],
       ["Malina", "#a01c36", "Fushia 51"], ["Crvena", "#c21d22", "Pivoine 48"], ["Tamnocrvena", "#9c1a1d", "Tomate 16"], ["Cigla crvena", "#ad2e1c", "Chine 10"],
       ["Bordo", "#5a1219", "Bordeaux"], ["Limun žuta", "#fcd61c", "Lemon 161"], ["Narandžasta", "#ef5a14", "Orange 163"], ["Rđa", "#86301a", "Rouille 05"],

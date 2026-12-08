@@ -144,7 +144,7 @@
       <h2 class="h-lg">Plišane <em>koverte</em></h2>
       <p class="lead">Meka somotska tekstura koju gosti odmah primete pod prstima. Najlepše izgledaju sa monogramom u zlatotisku ili srebrotisku.</p>
       <ul class="feats" style="border-color:rgba(228,207,159,.2)">
-        <li style="border-color:rgba(228,207,159,.2);color:#b9c4bb"><div><b style="color:var(--ivory)">120 din po komadu.</b> Format 13 × 17 cm, 41 boja.</div></li>
+        <li style="border-color:rgba(228,207,159,.2);color:#b9c4bb"><div><b style="color:var(--ivory)">120 din po komadu</b> za 13 × 17 cm, 41 boja. Ostali oblici koverti od pliša na upit.</div></li>
         <li style="border-color:rgba(228,207,159,.2);color:#b9c4bb"><div><b style="color:var(--ivory)">Monogram na preklopu.</b> Zlatna ili srebrna folija.</div></li>
       </ul>
     </div>
@@ -242,23 +242,25 @@ document.querySelectorAll('[role=tablist]').forEach(list=>{
   tabs.forEach((b,i)=>{b.onclick=()=>pick(b);b.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus()}}});
 });
 </script>
-<script src="js/koverte-model.js?v=9"></script>
+<script src="js/koverte-model.js?v=10"></script>
 <script src="js/koverte-otisak.js?v=4"></script>
 <script>
 (function(){
   const K=KovModel, CENE={kl:40,kr:50,kd:50,kp:50,kv:50};
   const KO=KovOtisak, ot={obr:"bez",stil:"klasicni",a:"M",b:"A",d:"20.06.2027",vel:30};
-  let ob="kl", boja=K.sve[0], obicna=boja, otv=false, korak="oblik";   // pliš postoji samo kao klasična 13 × 17, 120 din
+  let ob="kl", boja=K.sve[0], obicna=boja, otv=false, korak="oblik";   // pliš: svi oblici; cena poznata samo za klasičnu 13 × 17 (120 din)
   const $=id=>document.getElementById(id);
+  // pliš: cenu znamo samo za klasičnu 13 × 17; ostali oblici od pliša su na upit
+  const cena=id=>boja.g.plis?(id==="kl"?"120 din":"na upit"):CENE[id]+" din";
   function crtaj(){
     $("kmSvg").innerHTML=KO.dodaj(K.svg(ob,otv?"o":"z",boja),ob,otv?"o":"z",boja,ot);
     otisak();
     $("kmIme").innerHTML=boja.ime+"<small>"+boja.g.papir+" · "+boja.g.opis+"</small>";
     $("kmOtv").textContent=otv?"Zatvori kovertu":(ob==="kv"||ob==="kd"?"Izvuci pozivnicu":"Otvori kovertu");
-    $("kmOblici").innerHTML=Object.entries(K.OBLICI).map(([id,o])=>'<button type="button" class="km-o'+(id===ob?' on':'')+'" data-o="'+id+'" aria-pressed="'+(id===ob)+'"><span><b>'+o.ime+'</b><small>'+o.opis+'</small></span><em>'+(boja.g.plis&&id==="kl"?120:CENE[id])+' din</em></button>').join("");
+    $("kmOblici").innerHTML=Object.entries(K.OBLICI).map(([id,o])=>'<button type="button" class="km-o'+(id===ob?' on':'')+'" data-o="'+id+'" aria-pressed="'+(id===ob)+'"><span><b>'+o.ime+'</b><small>'+o.opis+'</small></span><em>'+cena(id)+'</em></button>').join("");
     $("kmBoje").innerHTML=K.kruzici(boja.naziv);
     // koraci (harmonika): otvoren je samo jedan, ostali pokazuju izbor u jednom redu
-    $("kkS-oblik").textContent=K.OBLICI[ob].ime+" · "+(boja.g.plis&&ob==="kl"?120:CENE[ob])+" din";
+    $("kkS-oblik").textContent=K.OBLICI[ob].ime+" · "+cena(ob);
     $("kkS-papir").textContent=boja.g.papir+" · "+boja.ime;
     const obr=KO.OBRADE.find(o=>o[0]===ot.obr)[1], st=KO.STILOVI.find(s=>s.id===ot.stil);
     $("kkS-otisak").textContent=boja.g.plis?"za pliš uskoro":ot.obr==="bez"?"bez otiska (opciono)":obr+" · "+st.ime+" · "+ot.a+" "+ot.b+" · "+ot.vel+" mm";
@@ -277,8 +279,8 @@ document.querySelectorAll('[role=tablist]').forEach(list=>{
   }
   document.querySelectorAll(".kk-h").forEach(h=>h.onclick=()=>otvoriKorak(h.parentNode.dataset.k));
   document.querySelectorAll(".kk-dalje").forEach(b=>b.onclick=()=>{korak=b.dataset.dalje;crtaj();doKoraka(korak)});
-  $("kmOblici").onclick=e=>{const b=e.target.closest("[data-o]");if(b){ob=b.dataset.o;if(ob!=="kl"&&boja.g.plis)boja=obicna;crtaj()}};
-  $("kmBoje").onclick=e=>{const b=e.target.closest("[data-km]");if(b){boja=K.nadji(b.dataset.km);if(boja.g.plis)ob="kl";else obicna=boja;crtaj()}};
+  $("kmOblici").onclick=e=>{const b=e.target.closest("[data-o]");if(b){ob=b.dataset.o;crtaj()}};
+  $("kmBoje").onclick=e=>{const b=e.target.closest("[data-km]");if(b){boja=K.nadji(b.dataset.km);if(!boja.g.plis)obicna=boja;crtaj()}};
   $("kmOtv").onclick=()=>{otv=!otv;crtaj()};
   // zlatotisak i blindruk: na preklopu, a kod koverti na vađenje na sredini; za sada samo papirne koverte
   function otisak(){

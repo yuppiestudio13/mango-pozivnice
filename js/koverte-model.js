@@ -27,17 +27,13 @@
       ["Plava", "#275ca0"], ["Grašak zelena", "#9dbc5d"], ["Zelena", "#7aaf43"], ["Maslinasta", "#63702c"],
       ["Biserno siva", "#d1d8dc"], ["Svetlo siva", "#b0afab"], ["Gvozdeno siva", "#586068"], ["Crna", "#2d2d2d"]] },
     { id: "plis", papir: "Pliš", opis: "somotska, meka površina · samo klasična 13 × 17 cm, 120 din", tex: "plis", plis: true, boje: [
-      ["Bela", "#fffce9", "Fidji 115"], ["Krem bela", "#f8efe3", "Neige 08"], ["Vanila", "#fee8bc", "Mangue 43"], ["Lan", "#d6c5a3", "Asperge 34"],
-      ["Breskva", "#efc594", "Coquillage 23"], ["Puder roze", "#fcd5c4", "Azalée 72"], ["Stara roze", "#ce8767", "Pink 31"], ["Koral", "#e9674e", "Corail 47"],
-      ["Lila", "#bb9db5", "Mauve 53"], ["Ljubičasta", "#582d71", "Pervenche 55"], ["Malina", "#a01c36", "Fushia 51"], ["Crvena", "#c21d22", "Pivoine 48"],
-      ["Tamnocrvena", "#9c1a1d", "Tomate 16"], ["Cigla crvena", "#ad2e1c", "Chine 10"], ["Šljiva", "#6e1519", "Prune 49"], ["Bordo", "#5a1219", "Bordeaux"],
-      ["Limun žuta", "#fcd61c", "Lemon 161"], ["Šafran", "#e5af48", "Safran 39"], ["Pesak", "#dbb068", "Dune 02"], ["Narandžasta", "#ef5a14", "Orange 163"],
-      ["Karamel", "#ab692a", "Antilope 06"], ["Konjak", "#ab5116", "Chamois 04"], ["Rđa", "#86301a", "Rouille 05"], ["Tamnobraon", "#572113", "Moka 15"],
-      ["Bež", "#bda588", "Platine 27"], ["Lešnik", "#a6865d", "Uranus 154"], ["Sivobež", "#88785c", "Taupe 09"], ["Golublje siva", "#a29080", "Nuage 41"],
-      ["Antracit", "#5f5a55", "Anthracite 35"], ["Crna", "#262426", "Charbon 14"], ["Nebo plava", "#70b8e2", "Bora Bora 159"], ["Lavanda plava", "#7d9ccf", "160"],
-      ["Plavosiva", "#76858f", "Aquarius 12"], ["Grafit", "#43505f", "Polaire 20"], ["Kraljevsko plava", "#163596", "Ocean 50"], ["Indigo", "#1a1f78", "Iris 127"],
-      ["Teget", "#1e1e41", "Navy 151"], ["Tamni teget", "#272c4b", "Marine 13"], ["Maslinasta", "#b4a062", "Toundra 90"], ["Avokado", "#506c49", "Avocat 11"],
-      ["Smaragdno zelena", "#2e6a48", "Forest 125"]] }
+      ["Breskva", "#efc594", "Coquillage 23"], ["Stara roze", "#ce8767", "Pink 31"], ["Lila", "#bb9db5", "Mauve 53"], ["Ljubičasta", "#582d71", "Pervenche 55"],
+      ["Malina", "#a01c36", "Fushia 51"], ["Crvena", "#c21d22", "Pivoine 48"], ["Tamnocrvena", "#9c1a1d", "Tomate 16"], ["Cigla crvena", "#ad2e1c", "Chine 10"],
+      ["Bordo", "#5a1219", "Bordeaux"], ["Limun žuta", "#fcd61c", "Lemon 161"], ["Narandžasta", "#ef5a14", "Orange 163"], ["Rđa", "#86301a", "Rouille 05"],
+      ["Tamnobraon", "#572113", "Moka 15"], ["Bež", "#bda588", "Platine 27"], ["Lešnik", "#a6865d", "Uranus 154"], ["Sivobež", "#88785c", "Taupe 09"],
+      ["Crna", "#262426", "Charbon 14"], ["Nebo plava", "#70b8e2", "Bora Bora 159"], ["Lavanda plava", "#7d9ccf", "160"], ["Plavosiva", "#76858f", "Aquarius 12"],
+      ["Grafit", "#43505f", "Polaire 20"], ["Kraljevsko plava", "#163596", "Ocean 50"], ["Teget", "#1e1e41", "Navy 151"], ["Tamni teget", "#272c4b", "Marine 13"],
+      ["Avokado", "#506c49", "Avocat 11"], ["Smaragdno zelena", "#2e6a48", "Forest 125"]] }
   ];
 
   const OBLICI = {

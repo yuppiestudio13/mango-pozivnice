@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Cinzel:wght@400&family=Great+Vibes&family=Pinyon+Script&family=Bodoni+Moda:opsz,wght@6..96,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=38">
+<link rel="stylesheet" href="stil.css?v=39">
 </head>
 <body>
 
@@ -51,23 +51,49 @@
 </div>
 
 <main>
-<section class="hero sub" style="padding:0">
-  <div class="copy">
-    <div class="crumbs"><a href="index.html">Početna</a><span>/</span>Koverte</div>
-    <h1 class="h-xl">Koverte <em>u boji</em></h1>
-    <p class="lead">Koverta je prvo što gost vidi, pre nego što otvori pozivnicu. Zato imamo veliki izbor boja, plišane i štampane koverte, i personalizaciju zlatotiskom ili blindrukom.</p>
-    <div class="actions">
-      <a class="btn" href="#boje">Pogledaj boje</a>
-      <a class="link" href="#plis">Plišane koverte <span>→</span></a>
+<section id="model" class="kv-prvi">
+  <div class="wrap">
+    <div class="kv-top">
+      <div class="crumbs"><a href="index.html">Početna</a><span>/</span>Koverte</div>
+      <h1 class="h-xl">Koverte <em>u boji</em></h1>
+      <p class="lead">Izaberite oblik i papir, dodajte inicijale u zlatotisku ili blindruku i pogledajte svoju kovertu pre porudžbine.</p>
     </div>
-  </div>
-  <div class="stage-wrap">
-    <img src="slike/koverta-hero.jpg" alt="Koverte u crvenoj, sivoj, narandžastoj i krem boji poređane u trake" fetchpriority="high">
-    <div class="caption">Boje koje prate vaše slavlje</div>
+    <div class="km">
+      <div class="km-stage">
+        <div id="kmSvg"></div>
+        <p class="km-ime" id="kmIme"></p>
+        <button type="button" class="km-otv" id="kmOtv">Otvori kovertu</button>
+      </div>
+      <div class="kk-lista">
+        <div class="kk" data-k="oblik">
+          <button type="button" class="kk-h"><span class="kk-n">1</span><span class="kk-t">Oblik<small id="kkS-oblik"></small></span><span class="kk-p">Promeni</span></button>
+          <div class="kk-b"><div class="km-oblici" id="kmOblici"></div><button type="button" class="kk-dalje" data-dalje="papir">Dalje: papir i boja →</button></div>
+        </div>
+        <div class="kk" data-k="papir">
+          <button type="button" class="kk-h"><span class="kk-n">2</span><span class="kk-t">Papir i boja<small id="kkS-papir"></small></span><span class="kk-p">Promeni</span></button>
+          <div class="kk-b"><div id="kmBoje"></div><button type="button" class="kk-dalje" data-dalje="otisak">Dalje: zlatotisak →</button></div>
+        </div>
+        <div class="kk" data-k="otisak" id="ko">
+          <button type="button" class="kk-h"><span class="kk-n">3</span><span class="kk-t">Zlatotisak ili blindruk<small id="kkS-otisak"></small></span><span class="kk-p">Promeni</span></button>
+          <div class="kk-b">
+            <div class="ko-obr" id="koObr"></div>
+            <div class="ko-in">
+              <label>Vaši inicijali<span><input id="koA" maxlength="1" value="M" autocomplete="off" aria-label="Prvo slovo"><input id="koB" maxlength="1" value="A" autocomplete="off" aria-label="Drugo slovo"></span></label>
+              <div class="ko-vel"><span class="ko-vl">Veličina otiska</span><span id="koVel"></span></div>
+              <label id="koDl" hidden>Datum<input id="koD" value="20.06.2027" maxlength="12" autocomplete="off"></label>
+            </div>
+            <span class="km-lab">Stil inicijala</span>
+            <div class="ko-stilovi" id="koStil"></div>
+            <p class="km-nap" id="koNap"></p>
+          </div>
+        </div>
+        <p class="km-nap">Boje na ekranu su približne. Ako niste sigurni, pišite nam i poslaćemo vam fotografiju papira uživo.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section style="padding-bottom:0">
+<section style="padding:0">
   <div class="wrap">
     <div class="figs reveal">
       <div><b>40 din</b><span>koverta 13 × 17 cm</span></div>
@@ -103,49 +129,6 @@
       <div class="swatch reveal"><div class="ph"><img src="slike/k-narandzasta.jpg" alt="Narandžaste i krem koverte" loading="lazy"></div><h3><i style="background:#d8743a"></i>Narandžasta</h3><p>Odvažna i vesela.</p></div>
       <div class="swatch reveal"><div class="ph"><img src="slike/k-bordo.jpg" alt="Bordo koverte" loading="lazy"></div><h3><i style="background:#8c1d24"></i>Bordo</h3><p>Raskošna, za zimska slavlja.</p></div>
       <div class="swatch reveal"><div class="ph"><img src="slike/k-crna.jpg" alt="Crne koverte" loading="lazy"></div><h3><i style="background:#1e1e1e"></i>Crna</h3><p>Elegantna, uz zlatni foliotisak.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="model" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div><div class="eyebrow">Probajte</div><h2 class="h-lg">Oblik i <em>boja</em></h2></div>
-      <div class="sec-aside">
-        <p class="lead tight">Izaberite oblik koverte i papir, dodajte svoje inicijale u zlatotisku ili blindruku, pa pogledajte kako izgleda zatvorena i sa pozivnicom unutra.</p>
-      </div>
-    </div>
-    <div class="km">
-      <div class="km-stage">
-        <div id="kmSvg"></div>
-        <p class="km-ime" id="kmIme"></p>
-        <button type="button" class="km-otv" id="kmOtv">Otvori kovertu</button>
-      </div>
-      <div class="kk-lista">
-        <div class="kk" data-k="oblik">
-          <button type="button" class="kk-h"><span class="kk-n">1</span><span class="kk-t">Oblik<small id="kkS-oblik"></small></span><span class="kk-p">Promeni</span></button>
-          <div class="kk-b"><div class="km-oblici" id="kmOblici"></div></div>
-        </div>
-        <div class="kk" data-k="papir">
-          <button type="button" class="kk-h"><span class="kk-n">2</span><span class="kk-t">Papir i boja<small id="kkS-papir"></small></span><span class="kk-p">Promeni</span></button>
-          <div class="kk-b"><div id="kmBoje"></div><button type="button" class="kk-dalje" data-dalje="otisak">Dalje: zlatotisak →</button></div>
-        </div>
-        <div class="kk" data-k="otisak" id="ko">
-          <button type="button" class="kk-h"><span class="kk-n">3</span><span class="kk-t">Zlatotisak ili blindruk<small id="kkS-otisak"></small></span><span class="kk-p">Promeni</span></button>
-          <div class="kk-b">
-            <div class="ko-obr" id="koObr"></div>
-            <div class="ko-in">
-              <label>Vaši inicijali<span><input id="koA" maxlength="1" value="M" autocomplete="off" aria-label="Prvo slovo"><input id="koB" maxlength="1" value="A" autocomplete="off" aria-label="Drugo slovo"></span></label>
-              <div class="ko-vel"><span class="ko-vl">Veličina otiska</span><span id="koVel"></span></div>
-              <label id="koDl" hidden>Datum<input id="koD" value="20.06.2027" maxlength="12" autocomplete="off"></label>
-            </div>
-            <span class="km-lab">Stil inicijala</span>
-            <div class="ko-stilovi" id="koStil"></div>
-            <p class="km-nap" id="koNap"></p>
-          </div>
-        </div>
-        <p class="km-nap">Boje na ekranu su približne. Ako niste sigurni, pišite nam i poslaćemo vam fotografiju papira uživo.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -293,8 +276,8 @@ document.querySelectorAll('[role=tablist]').forEach(list=>{
     if(y<gore||y>innerHeight*.6)scrollTo({top:scrollY+y-gore,behavior:"smooth"});
   }
   document.querySelectorAll(".kk-h").forEach(h=>h.onclick=()=>otvoriKorak(h.parentNode.dataset.k));
-  document.querySelector(".kk-dalje").onclick=()=>{korak="otisak";crtaj();doKoraka("otisak")};
-  $("kmOblici").onclick=e=>{const b=e.target.closest("[data-o]");if(b){ob=b.dataset.o;if(ob!=="kl"&&boja.g.plis)boja=obicna;korak="papir";crtaj();doKoraka("papir")}};
+  document.querySelectorAll(".kk-dalje").forEach(b=>b.onclick=()=>{korak=b.dataset.dalje;crtaj();doKoraka(korak)});
+  $("kmOblici").onclick=e=>{const b=e.target.closest("[data-o]");if(b){ob=b.dataset.o;if(ob!=="kl"&&boja.g.plis)boja=obicna;crtaj()}};
   $("kmBoje").onclick=e=>{const b=e.target.closest("[data-km]");if(b){boja=K.nadji(b.dataset.km);if(boja.g.plis)ob="kl";else obicna=boja;crtaj()}};
   $("kmOtv").onclick=()=>{otv=!otv;crtaj()};
   // zlatotisak i blindruk: na preklopu, a kod koverti na vađenje na sredini; za sada samo papirne koverte

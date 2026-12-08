@@ -11,9 +11,9 @@ window.CENOVNIK = {
     { id: "pas", name: "Pasoš 15 × 12 cm + karta 17 × 7 cm", note: "korica pasoša i boarding karta, bez koverte", price: 0, kov: [], pasos: true },   // samo uz papir „Boarding pass / pasoš”
   ],
   papers: [              // duplex = doplata za dvostranu štampu (null = nije moguće / uključeno)
-    { id: "350",   name: "350g papir",      note: "gladak, mat",                    price: 60,  duplex: 20 },
-    { id: "hrap",  name: "Hrapavi papir",   note: "izražena tekstura",              price: 80,  duplex: 20 },
-    { id: "sedef", name: "Sedefasti papir", note: "blagi biserni sjaj",             price: 80,  duplex: 20 },
+    { id: "350",   name: "350g papir",      note: "gladak, čisto beo, mat · 350 g", price: 60,  duplex: 20 },
+    { id: "hrap",  name: "Hrapavi papir",   note: "reljefna površina, struktura se oseća pod prstima · 320 g", price: 80,  duplex: 20 },
+    { id: "sedef", name: "Sedefasti papir", note: "nežno presijava na svetlu, kao biser · 285 g", price: 80,  duplex: 20 },
     // foliotisak ide samo na 350g papir sa mat štampom; cena uključuje papir
     { id: "folio", name: "Foliotisak",      note: "350g papir, mat štampa + zlatna, rose gold, srebrna ili crvena folija", price: 130, duplex: 30 },
     { id: "pasos", name: "Boarding pass / pasoš", note: "350g papir + mat štampa + foliotisak", price: 200, duplex: null, minQty: 40 },

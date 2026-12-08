@@ -678,7 +678,8 @@ function renderCfg() {
 // Pozivnica „na stolu”: kolor štampa (canvas), preko nje tekstura papira (350g gladak, hrapavi, sedefasti)
 // i folija kao poseban sloj (maska iz renderCanvas "folija") sa metalnim prelivom koji prati svetlo.
 // Svetlo se pomera prstom/mišem, a dok niko ne dira pozivnica se sama blago njiše.
-const MOCK_PAP = { "350": "350g papir · gladak, mat", hrap: "Hrapavi papir · izražena tekstura", sedef: "Sedefasti papir · biserni sjaj" };
+// teksture u prikazu su sa naših uzoraka: 350g = Iceblink Bianco 350 g, hrapavi = Modigliani Candido 320 g, sedefasti = Stardream Crystal 285 g
+const MOCK_PAP = { "350": "350g papir · gladak, čisto beo", hrap: "Hrapavi papir · reljefna površina, 320 g", sedef: "Sedefasti papir · biserni sjaj, 285 g" };
 let mockKey = "", mockRun = 0, mockT = 0, mockAnim = 0, mockTouch = 0;
 function renderMock() {
   const card = $("cMockCard"); if (!card || !pr || !dlg.open) return;

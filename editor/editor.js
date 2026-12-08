@@ -572,7 +572,7 @@ function fixKov() {
   if (pr.kov) pr.ex = pr.ex.filter(x => !dodatak(x)?.bezKov);
 }
 const SAMO_PASOS = ["avion", "vez"];
-// Dodatna mat štampa: samo digitalna štampa na 350g; zlatotisak/blindruk na koverti: samo kad ima koverte.
+// Mat laminacija (id "mat"): samo digitalna štampa na 350g; zlatotisak/blindruk na koverti: samo kad ima koverte.
 const exOk = id => isPasos() ? SAMO_PASOS.includes(id) && (id !== "vez" || pr.ex.includes("avion"))
   : !SAMO_PASOS.includes(id) && (id !== "mat" || (pr.st === "dig" && pr.pap === "350")) && (!dodatak(id).uzKov || !!pr.kov) && (!dodatak(id).bezKov || !pr.kov);
 // Dvostrana štampa: šablon ima prednju i zadnju stranu iste veličine.
@@ -684,9 +684,10 @@ let mockKey = "", mockRun = 0, mockT = 0, mockAnim = 0, mockTouch = 0;
 function renderMock() {
   const card = $("cMockCard"); if (!card || !pr || !dlg.open) return;
   const fol = isPasos() || pr.st === "fol", pap = fol ? "350" : pr.pap;
-  card.dataset.pap = pap;
-  const zi = $("cMock").querySelector(".m-zoom-in"); if (zi) zi.dataset.pap = pap;
-  $("cMockName").textContent = (isPasos() ? "Pasoš · 350g papir" : MOCK_PAP[pap]) + (fol && foil ? ` + foliotisak, ${FOLIJE[foil].naziv.toLowerCase()}` : ", digitalna štampa");
+  const mat = !fol && pap === "350" && pr.ex.includes("mat") ? "1" : "";   // mat laminacija: bez odsjaja
+  card.dataset.pap = pap; card.dataset.mat = mat;
+  const zi = $("cMock").querySelector(".m-zoom-in"); if (zi) { zi.dataset.pap = pap; zi.dataset.mat = mat; }
+  $("cMockName").textContent = (isPasos() ? "Pasoš · 350g papir" : MOCK_PAP[pap]) + (fol && foil ? ` + foliotisak, ${FOLIJE[foil].naziv.toLowerCase()}` : ", digitalna štampa") + (mat ? " + mat laminacija" : "");
   if (fol && foil) $("cMock").style.setProperty("--foil", FOLIJE[foil].sjaj);
   pages[pi] = layers;
   const key = JSON.stringify([T.id, pi, fol && foil ? 1 : 0, layers.map(L => [L.text, !!L.fo, L.color, L.font, L.x, L.y, L.size]), tint]);
@@ -723,7 +724,7 @@ function renderMock() {
       card.replaceChildren(...parts);
       // lupa: iste slojeve prikazujemo uvećane 3×, centrirane na mestu svetla
       const zin = Object.assign(document.createElement("div"), { className: "m-zoom-in" });
-      zin.dataset.pap = card.dataset.pap;
+      zin.dataset.pap = card.dataset.pap; zin.dataset.mat = card.dataset.mat;
       for (const el of parts) {
         if (el === base) { zbase.className = "m-base"; zin.append(zbase); }
         else zin.append(el.cloneNode(true));

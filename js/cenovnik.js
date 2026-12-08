@@ -11,7 +11,7 @@ window.CENOVNIK = {
     { id: "pas", name: "Pasoš 15 × 12 cm + karta 17 × 7 cm", note: "korica pasoša i boarding karta, bez koverte", price: 0, kov: [], pasos: true },   // samo uz papir „Boarding pass / pasoš”
   ],
   papers: [              // duplex = doplata za dvostranu štampu (null = nije moguće / uključeno)
-    { id: "350",   name: "350g papir",      note: "gladak, čisto beo, mat · 350 g", price: 60,  duplex: 20 },
+    { id: "350",   name: "350g papir",      note: "gladak, čisto beo · 350 g", price: 60,  duplex: 20 },
     { id: "hrap",  name: "Hrapavi papir",   note: "reljefna površina, struktura se oseća pod prstima · 320 g", price: 80,  duplex: 20 },
     { id: "sedef", name: "Sedefasti papir", note: "nežno presijava na svetlu, kao biser · 285 g", price: 80,  duplex: 20 },
     // foliotisak ide samo na 350g papir sa mat štampom; cena uključuje papir
@@ -22,7 +22,7 @@ window.CENOVNIK = {
   // pasos = samo uz boarding pass / pasoš (uz njih ne idu ostali dodaci); uzKov = samo kad je izabrana koverta; bezKov = isključuje kovertu (i obrnuto); klise = jednokratna izrada klišea
   extras: [
     { id: "dvo",    name: "Dvostrana štampa",       note: "+20 din, uz foliotisak +30 din", price: 20 },
-    { id: "mat",    name: "Dodatna mat štampa",     note: "samo na 350g papiru", price: 20, papir: "350" },
+    { id: "mat",    name: "Mat laminacija",         note: "baršunasto mat završna obrada, bez odsjaja · samo na 350g papiru", price: 20, papir: "350" },
     { id: "kov13",  name: "Koverta 13 × 17 cm",     note: "za format 12,5 × 16,5, boja po želji", price: 40, group: "kov" },
     { id: "kov13r", name: "Koverta 13 × 17 cm, ravan preklop", note: "uzak preklop sa kosim stranama, boja po želji", price: 50, group: "kov" },
     { id: "kov13d", name: "Koverta 13 × 17 cm, na vađenje", note: "džep bez preklopa, pozivnica se izvlači, boja po želji", price: 50, group: "kov" },

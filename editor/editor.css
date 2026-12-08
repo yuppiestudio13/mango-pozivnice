@@ -436,6 +436,10 @@ dialog.ed-order.wide{width:min(1060px,calc(100vw - 32px))}
 [data-pap=hrap] .m-tex{opacity:.85;background:url(../slike/papiri/hrapavi-senke.jpg?v=3) 0 0/112px auto}
 [data-pap=hrap] .m-tex2{display:block;mix-blend-mode:overlay;opacity:.45;background:url(../slike/papiri/hrapavi-reljef.jpg?v=2) 0 0/112px auto}
 [data-pap=hrap] .m-light{opacity:.35}
+/* 350g bez laminacije ima blag saten odsjaj; mat laminacija ga uklanja i boje deluju mekše */
+[data-pap="350"] .m-light{mix-blend-mode:overlay;opacity:.6}
+[data-mat="1"] .m-light{mix-blend-mode:soft-light;opacity:.15}
+[data-mat="1"] .m-tex{opacity:.9;background-color:#f6f5f3;background-blend-mode:multiply}
 [data-pap=sedef] .m-tex{mix-blend-mode:screen;opacity:calc(.35 + var(--lx) * .45);background:url(../slike/papiri/sedef-iskrice.png?v=2) 0 0/120px auto}
 /* biserna boja papira: blago srebrnkasta u senci, topla i svetla tamo gde pada svetlo */
 [data-pap=sedef] .m-tex2{display:block;mix-blend-mode:multiply;opacity:1;

@@ -134,7 +134,7 @@ function red(o) {
 function detalji(o) {
   const tel = broj(o.telefon), diz = sigurno(o.dizajn);
   const polja = o.vrsta === "stampa"
-    ? [["Šablon", o.sablon], ["Količina", o.kolicina && o.kolicina + " kom"], ["Papir i štampa", o.stampa], ["Foliotisak", o.folija], ["Koverta", o.koverta], ["Dodaci", o.dodaci]]
+    ? [["Šablon", o.sablon], ["Količina", o.kolicina && o.kolicina + " kom"], ["Papir i štampa", o.stampa], ["Foliotisak", o.folija], ["Koverta", o.koverta], ["Papir koverte (za dobavljača)", window.KovModel && KovModel.pravi(o.koverta)], ["Dodaci", o.dodaci]]
     : [["Šablon", o.sablon]];
   polja.push(["Ukupno", din(o.ukupno)], ["Datum događaja", datum(o.datum_dogadjaja)], ["Telefon", o.telefon], ["E-mail", o.email],
     ["Poručeno", `${datum(o.napravljena)} ${new Date(o.napravljena).toLocaleTimeString("sr-Latn-RS", { hour: "2-digit", minute: "2-digit" })}${o.kanal ? " · " + (KANAL[o.kanal] || o.kanal) : ""}${o.izvor === "rucno" ? " · uneto ručno" : o.izvor === "kalkulator" ? " · iz kalkulatora" : ""}`],

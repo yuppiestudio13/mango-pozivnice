@@ -11,44 +11,44 @@
     biser: { src: "slike/koverte/biser-tekstura.jpg?v=2", w: 360, h: 360 }
   };
 
-  // [naziv za kupca, hex, (šifra kod dobavljača)]
+  // [naziv za kupca, hex, tačan papir kod dobavljača (samo za admin)]
   // Pliš: boje sa naše fotografije palete dobavljača (Ecume 24 nemamo); tamne su posvetljene jer ih je blic „pojeo”,
   // a Ocean 50 i Forest 125 su uzete sa naših fotografija gotovih plišanih koverti.
   const GRUPE = [
-    { id: "dali", papir: "Dalí", opis: "filcana, hrapava površina · 200 g", tex: "filc", boje: [
-      ["Bordo", "#80343d"], ["Crvena", "#aa2e3d"], ["Teget", "#30374f"], ["Crna", "#2f2c2b"],
-      ["Ledeno siva", "#d6d7db"], ["Krem", "#f6f0d8"], ["Bela", "#f3f3f5"]] },
-    { id: "sd", papir: "Stardream", opis: "sedefasti papir, biserni sjaj · 120 g", tex: "biser", sjaj: true, boje: [
-      ["Biserno bela", "#f1efea", "No 88"], ["Topla bela", "#e8e1d1", "No 91"], ["Šampanj", "#e2d5b9", "No 92"],
-      ["Breskva", "#f0d3b8", "No 102"], ["Puder roze", "#eab3b6", "No 103"], ["Ciklama", "#b3416a", "No 106"],
-      ["Lavanda", "#9a89c2", "No 104"], ["Plava", "#8199cf", "No 112"], ["Tamnoplava", "#2f4659", "No 114"],
-      ["Zelena", "#74903e", "No 111"], ["Zlatna", "#c99a3a", "No 95"], ["Antik zlatna", "#8f6d2b", "No 100"],
-      ["Bronzana", "#4c3726", "No 101"], ["Srebrna", "#b0aeab", "No 108"], ["Grafit", "#3a3a3f", "No 116"]] },
-    { id: "art", papir: "Artelibris", opis: "fina platnena tekstura · 120 g", tex: "art", boje: [
-      ["Bela", "#efe9dc", "No 67"], ["Crvena", "#a81c24", "No 69"], ["Tamnocrvena", "#7d1220", "No 70"],
-      ["Braon", "#44311f", "No 75"], ["Dimno siva", "#5a585c", "No 76"], ["Crna", "#2b2926", "No 77"],
-      ["Tamnozelena", "#2a5a44", "No 72"]] },
-    { id: "flora", papir: "Flora", opis: "prirodni papir sa vidljivim biljnim vlaknima · 130 g", tex: "flora", boje: [
-      ["Prirodno siva", "#dcd8cc", "No 51"], ["Slonovača", "#dfd2b2", "No 53"], ["Kraft bež", "#bca97c", "No 54"]] },
-    { id: "plike", papir: "Plike", opis: "baršunasto meka, gumirana površina · 140 g", tex: null, boje: [
-      ["Braon", "#3b2d26", "No 127"], ["Crvena", "#a8121f", "No 120"], ["Bordo", "#6c1520", "No 121"],
-      ["Teget", "#2a2742", "No 124"], ["Tamnozelena", "#1b4639", "No 123"], ["Crna", "#1c1c1c", "No 130"]] },
-    { id: "ee", papir: "Fabriano Elle Erre", opis: "blago teksturisan karton · 220 g", tex: "filc", boje: [
-      ["Bela", "#ececec"], ["Inje", "#e9e9e9"], ["Slonovača", "#dfd3c9"], ["Krem", "#decbb4"],
-      ["Svetlo žuta", "#eeda80"], ["Limun žuta", "#eedb43"], ["Žuta", "#f0dc06"], ["Oker", "#e5a72b"],
-      ["Narandžasto-žuta", "#e3951c"], ["Narandžasta", "#de8030"], ["Pečena zemlja", "#bf6c0d"], ["Braon", "#8c641a"],
-      ["Svetlo roze", "#e3c1d1"], ["Roze", "#d992b5"], ["Crvena", "#d74854"], ["Trešnja", "#ce2e36"],
-      ["Ljubičasta", "#91649c"], ["Svetloplava", "#aacfe2"], ["Nebo plava", "#3db1d8"], ["Azurna", "#019dd4"],
-      ["Plava", "#275ca0"], ["Grašak zelena", "#9dbc5d"], ["Zelena", "#7aaf43"], ["Maslinasta", "#63702c"],
-      ["Biserno siva", "#d1d8dc"], ["Svetlo siva", "#b0afab"], ["Gvozdeno siva", "#586068"], ["Crna", "#2d2d2d"]] },
-    { id: "plis", papir: "Pliš", opis: "somotska, meka površina · 120 din, svi oblici", tex: "plis", plis: true, boje: [
-      ["Bela", "#fffce9", "Fidji 115"], ["Breskva", "#efc594", "Coquillage 23"], ["Stara roze", "#ce8767", "Pink 31"], ["Lila", "#bb9db5", "Mauve 53"], ["Ljubičasta", "#582d71", "Pervenche 55"],
-      ["Malina", "#a01c36", "Fushia 51"], ["Crvena", "#c21d22", "Pivoine 48"], ["Tamnocrvena", "#9c1a1d", "Tomate 16"], ["Cigla crvena", "#ad2e1c", "Chine 10"],
-      ["Bordo", "#5a1219", "Bordeaux"], ["Limun žuta", "#fcd61c", "Lemon 161"], ["Narandžasta", "#ef5a14", "Orange 163"], ["Rđa", "#86301a", "Rouille 05"],
-      ["Tamnobraon", "#572113", "Moka 15"], ["Bež", "#bda588", "Platine 27"], ["Lešnik", "#a6865d", "Uranus 154"], ["Sivobež", "#88785c", "Taupe 09"],
-      ["Crna", "#262426", "Charbon 14"], ["Nebo plava", "#70b8e2", "Bora Bora 159"], ["Lavanda plava", "#7d9ccf", "160"], ["Plavosiva", "#76858f", "Aquarius 12"],
-      ["Grafit", "#43505f", "Polaire 20"], ["Kraljevsko plava", "#163596", "Ocean 50"], ["Teget", "#1e1e41", "Navy 151"], ["Tamni teget", "#272c4b", "Marine 13"],
-      ["Avokado", "#506c49", "Avocat 11"], ["Smaragdno zelena", "#2e6a48", "Forest 125"]] }
+    { id: "dali", papir: "Filcani", stari: "Dalí", opis: "hrapava, filcana površina · 200 g", tex: "filc", boje: [
+      ["Bordo", "#80343d", "Dalí Bordeaux No 12"], ["Crvena", "#aa2e3d", "Dalí Rosso"], ["Teget", "#30374f", "Dalí Blumarino"], ["Crna", "#2f2c2b", "Dalí Nero"],
+      ["Ledeno siva", "#d6d7db", "Dalí Ghiaccio"], ["Krem", "#f6f0d8", "Dalí Camoscio"], ["Bela", "#f3f3f5", "Dalí Candido"]] },
+    { id: "sd", papir: "Sedefasti", stari: "Stardream", opis: "biserni sjaj · 120 g", tex: "biser", sjaj: true, boje: [
+      ["Biserno bela", "#f1efea", "Stardream Crystal No 88"], ["Topla bela", "#e8e1d1", "Stardream Quartz No 91"], ["Šampanj", "#e2d5b9", "Stardream Opal No 92"],
+      ["Breskva", "#f0d3b8", "Stardream Coral No 102"], ["Puder roze", "#eab3b6", "Stardream Rose Quartz No 103"], ["Ciklama", "#b3416a", "Stardream Azalea No 106"],
+      ["Lavanda", "#9a89c2", "Stardream Amethyst No 104"], ["Plava", "#8199cf", "Stardream Vista No 112"], ["Tamnoplava", "#2f4659", "Stardream Lapislazuli No 114"],
+      ["Zelena", "#74903e", "Stardream Fairway No 111"], ["Zlatna", "#c99a3a", "Stardream Gold No 95"], ["Antik zlatna", "#8f6d2b", "Stardream Antique Gold No 100"],
+      ["Bronzana", "#4c3726", "Stardream Bronze No 101"], ["Srebrna", "#b0aeab", "Stardream Silver No 108"], ["Grafit", "#3a3a3f", "Stardream Onyx No 116"]] },
+    { id: "art", papir: "Platneni", stari: "Artelibris", opis: "fina tekstura platna · 120 g", tex: "art", boje: [
+      ["Bela", "#efe9dc", "Artelibris Bianco No 67"], ["Crvena", "#a81c24", "Artelibris Rosso No 69"], ["Tamnocrvena", "#7d1220", "Artelibris Fragola No 70"],
+      ["Braon", "#44311f", "Artelibris Caffè No 75"], ["Dimno siva", "#5a585c", "Artelibris Fumo No 76"], ["Crna", "#2b2926", "Artelibris Nero No 77"],
+      ["Tamnozelena", "#2a5a44", "Artelibris Verde No 72"]] },
+    { id: "flora", papir: "Prirodni sa vlaknima", stari: "Flora", opis: "vidljiva biljna vlakna · 130 g", tex: "flora", boje: [
+      ["Prirodno siva", "#dcd8cc", "Flora Anice No 51"], ["Slonovača", "#dfd2b2", "Flora Avorio No 53"], ["Kraft bež", "#bca97c", "Flora Tabacco No 54"]] },
+    { id: "plike", papir: "Baršunasti", stari: "Plike", opis: "meka, gumirana površina · 140 g", tex: null, boje: [
+      ["Braon", "#3b2d26", "Plike Brown No 127"], ["Crvena", "#a8121f", "Plike Red No 120"], ["Bordo", "#6c1520", "Plike Bordeaux No 121"],
+      ["Teget", "#2a2742", "Plike Blue No 124"], ["Tamnozelena", "#1b4639", "Plike Green No 123"], ["Crna", "#1c1c1c", "Plike Black No 130"]] },
+    { id: "ee", papir: "Karton u boji", stari: "Fabriano Elle Erre", opis: "blago teksturisan · 220 g", tex: "filc", boje: [
+      ["Bela", "#ececec", "Fabriano Elle Erre Bianco"], ["Inje", "#e9e9e9", "Fabriano Elle Erre Brina"], ["Slonovača", "#dfd3c9", "Fabriano Elle Erre Avorio"], ["Krem", "#decbb4", "Fabriano Elle Erre Panna"],
+      ["Svetlo žuta", "#eeda80", "Fabriano Elle Erre Onice"], ["Limun žuta", "#eedb43", "Fabriano Elle Erre Cedro"], ["Žuta", "#f0dc06", "Fabriano Elle Erre Giallo"], ["Oker", "#e5a72b", "Fabriano Elle Erre Avana"],
+      ["Narandžasto-žuta", "#e3951c", "Fabriano Elle Erre Aragosta"], ["Narandžasta", "#de8030", "Fabriano Elle Erre Arancio"], ["Pečena zemlja", "#bf6c0d", "Fabriano Elle Erre Terra bruciata"], ["Braon", "#8c641a", "Fabriano Elle Erre Marrone"],
+      ["Svetlo roze", "#e3c1d1", "Fabriano Elle Erre Rosa"], ["Roze", "#d992b5", "Fabriano Elle Erre Fucsia"], ["Crvena", "#d74854", "Fabriano Elle Erre Rosso"], ["Trešnja", "#ce2e36", "Fabriano Elle Erre Ciliegia"],
+      ["Ljubičasta", "#91649c", "Fabriano Elle Erre Viola"], ["Svetloplava", "#aacfe2", "Fabriano Elle Erre Celeste"], ["Nebo plava", "#3db1d8", "Fabriano Elle Erre Cielo"], ["Azurna", "#019dd4", "Fabriano Elle Erre Azzurro"],
+      ["Plava", "#275ca0", "Fabriano Elle Erre Bleu"], ["Grašak zelena", "#9dbc5d", "Fabriano Elle Erre Verde pisello"], ["Zelena", "#7aaf43", "Fabriano Elle Erre Verde"], ["Maslinasta", "#63702c", "Fabriano Elle Erre Verdone"],
+      ["Biserno siva", "#d1d8dc", "Fabriano Elle Erre Perla"], ["Svetlo siva", "#b0afab", "Fabriano Elle Erre China"], ["Gvozdeno siva", "#586068", "Fabriano Elle Erre Ferro"], ["Crna", "#2d2d2d", "Fabriano Elle Erre Nero"]] },
+    { id: "plis", papir: "Pliš", stari: "Pliš", opis: "somotska, meka površina · 120 din, svi oblici", tex: "plis", plis: true, boje: [
+      ["Bela", "#fffce9", "Pliš Fidji 115"], ["Breskva", "#efc594", "Pliš Coquillage 23"], ["Stara roze", "#ce8767", "Pliš Pink 31"], ["Lila", "#bb9db5", "Pliš Mauve 53"], ["Ljubičasta", "#582d71", "Pliš Pervenche 55"],
+      ["Malina", "#a01c36", "Pliš Fushia 51"], ["Crvena", "#c21d22", "Pliš Pivoine 48"], ["Tamnocrvena", "#9c1a1d", "Pliš Tomate 16"], ["Cigla crvena", "#ad2e1c", "Pliš Chine 10"],
+      ["Bordo", "#5a1219", "Pliš Bordeaux"], ["Limun žuta", "#fcd61c", "Pliš Lemon 161"], ["Narandžasta", "#ef5a14", "Pliš Orange 163"], ["Rđa", "#86301a", "Pliš Rouille 05"],
+      ["Tamnobraon", "#572113", "Pliš Moka 15"], ["Bež", "#bda588", "Pliš Platine 27"], ["Lešnik", "#a6865d", "Pliš Uranus 154"], ["Sivobež", "#88785c", "Pliš Taupe 09"],
+      ["Crna", "#262426", "Pliš Charbon 14"], ["Nebo plava", "#70b8e2", "Pliš Bora Bora 159"], ["Lavanda plava", "#7d9ccf", "Pliš 160"], ["Plavosiva", "#76858f", "Pliš Aquarius 12"],
+      ["Grafit", "#43505f", "Pliš Polaire 20"], ["Kraljevsko plava", "#163596", "Pliš Ocean 50"], ["Teget", "#1e1e41", "Pliš Navy 151"], ["Tamni teget", "#272c4b", "Pliš Marine 13"],
+      ["Avokado", "#506c49", "Pliš Avocat 11"], ["Smaragdno zelena", "#2e6a48", "Pliš Forest 125"]] }
   ];
 
   const OBLICI = {
@@ -63,10 +63,16 @@
   // plišana koverta bira samo pliš, obične sve ostale papire
   const grupeZa = kov => GRUPE.filter(g => !!g.plis === String(kov).startsWith("kovplis"));
 
-  const naziv = (g, b) => `${b[0]} (${g.papir}, ${(g.plis && b[2]) || g.opis.split("· ")[1]})`;
+  // naziv za kupca i porudžbinu: bez imena proizvođača (npr. „Ciklama (Sedefasti, 120 g)”);
+  // pravi = tačan papir za naručivanje od dobavljača (npr. „Stardream Azalea No 106”), vidi se samo u adminu
+  const gram = g => g.opis.split("· ")[1];
+  const naziv = (g, b) => g.plis ? `${b[0]} (Pliš)` : `${b[0]} (${g.papir}, ${gram(g)})`;
+  const stariNaziv = (g, b) => `${b[0]} (${g.stari}, ${g.plis ? b[2].replace(/^Pliš /, "") : gram(g)})`;   // stare porudžbine
   const sve = [];
-  GRUPE.forEach(g => g.boje.forEach(b => sve.push({ g, ime: b[0], hex: b[1], naziv: naziv(g, b) })));
-  const nadji = n => sve.find(x => x.naziv === n) || null;
+  GRUPE.forEach(g => g.boje.forEach(b => sve.push({ g, ime: b[0], hex: b[1], naziv: naziv(g, b), stari: stariNaziv(g, b), pravi: b[2] })));
+  const nadji = n => sve.find(x => x.naziv === n || x.stari === n) || null;
+  // u tekstu porudžbine nađi izabranu boju i vrati tačan papir
+  const pravi = t => { const x = t && [...sve].sort((a, b) => b.naziv.length - a.naziv.length).find(x => t.includes(x.naziv) || t.includes(x.stari)); return x ? x.pravi : null; };
   const svetla = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); return .299 * r + .587 * g + .114 * b > 150; };
 
   let br = 0;
@@ -147,9 +153,9 @@
   // kružići boja po grupama; izabrani = naziv boje (ili null)
   function kruzici(izabrani, grupe = GRUPE) {
     return grupe.map(g => `<div class="km-grupa"><div class="km-gl"><b>${g.papir}</b> ${g.opis}</div><div class="km-boje">` +
-      g.boje.map(b => { const n = naziv(g, b); return `<button type="button" class="km-b${n === izabrani ? " on" : ""}" data-km="${n}" title="${b[0]}${b[2] ? " · " + b[2] : ""}" aria-label="${n}" aria-pressed="${n === izabrani}" style="--b:${b[1]}${g.sjaj ? `;background-image:radial-gradient(circle at 30% 25%,rgba(255,255,255,.45),rgba(255,255,255,0) 65%),url(${TEX[g.tex].src})` : TEX[g.tex] ? `;background-image:url(${TEX[g.tex].src})` : ""}"></button>`; }).join("") +
+      g.boje.map(b => { const n = naziv(g, b); return `<button type="button" class="km-b${n === izabrani ? " on" : ""}" data-km="${n}" title="${b[0]}" aria-label="${n}" aria-pressed="${n === izabrani}" style="--b:${b[1]}${g.sjaj ? `;background-image:radial-gradient(circle at 30% 25%,rgba(255,255,255,.45),rgba(255,255,255,0) 65%),url(${TEX[g.tex].src})` : TEX[g.tex] ? `;background-image:url(${TEX[g.tex].src})` : ""}"></button>`; }).join("") +
       `</div></div>`).join("");
   }
 
-  window.KovModel = { GRUPE, OBLICI, IZ_CENOVNIKA, grupeZa, sve, nadji, svg, kruzici, svetla };
+  window.KovModel = { GRUPE, OBLICI, IZ_CENOVNIKA, grupeZa, sve, nadji, pravi, svg, kruzici, svetla };
 })();

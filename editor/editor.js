@@ -657,6 +657,7 @@ function renderCfg() {
   $("cKovPick").hidden = !kOb; $("cKovTxt").hidden = !!kOb;
   if (kOb && !pasos) {
     const B = KovModel.nadji(pr.kb);
+    if (B && pr.kb !== B.naziv) pr.kb = B.naziv;   // stari naziv (sa imenom proizvođača) → novi
     $("cKovBoje").innerHTML = KovModel.kruzici(B && B.naziv, KovModel.grupeZa(pr.kov));
     $("cKovIme").textContent = B ? B.naziv : pr.kb.trim() || "izaberite boju";
     $("cKovPrev").innerHTML = KovModel.svg(kOb, "z", B || KovModel.sve.find(x => String(pr.kov).startsWith("kovplis") ? x.g.id === "plis" && x.ime === "Kraljevsko plava" : x.g.id === "dali" && x.ime === "Krem"));

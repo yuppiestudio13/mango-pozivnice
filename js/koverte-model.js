@@ -1,6 +1,6 @@
 /* Model koverte: oblici, boje papira i crtanje koverte u izabranoj boji (SVG).
    Koriste ga koverte.html (prikaz) i editor.html (izbor boje u porudžbini).
-   Boje Dalí Bordeaux, svih 7 Artelibris, 3 Flora i 6 Plike papira su uzete sa naših fotografija uzoraka,
+   Boje Dalí Bordeaux, 15 Stardream, svih 7 Artelibris, 3 Flora i 6 Plike papira su uzete sa naših fotografija uzoraka,
    ostale sa fotografija proizvođača i prodavca, pa su na ekranu približne. */
 (function () {
   const TEX = {
@@ -17,6 +17,12 @@
     { id: "dali", papir: "Dalí", opis: "filcana, hrapava površina · 200 g", tex: "filc", boje: [
       ["Bordo", "#80343d"], ["Crvena", "#aa2e3d"], ["Teget", "#30374f"], ["Crna", "#2f2c2b"],
       ["Ledeno siva", "#d6d7db"], ["Krem", "#f6f0d8"], ["Bela", "#f3f3f5"]] },
+    { id: "sd", papir: "Stardream", opis: "sedefasti papir, biserni sjaj · 120 g", tex: null, sjaj: true, boje: [
+      ["Biserno bela", "#f1efea", "No 88"], ["Topla bela", "#e8e1d1", "No 91"], ["Šampanj", "#e2d5b9", "No 92"],
+      ["Breskva", "#f0d3b8", "No 102"], ["Puder roze", "#eab3b6", "No 103"], ["Ciklama", "#b3416a", "No 106"],
+      ["Lavanda", "#9a89c2", "No 104"], ["Plava", "#8199cf", "No 112"], ["Tamnoplava", "#2f4659", "No 114"],
+      ["Zelena", "#74903e", "No 111"], ["Zlatna", "#c99a3a", "No 95"], ["Antik zlatna", "#8f6d2b", "No 100"],
+      ["Bronzana", "#4c3726", "No 101"], ["Srebrna", "#b0aeab", "No 108"], ["Grafit", "#3a3a3f", "No 116"]] },
     { id: "art", papir: "Artelibris", opis: "fina platnena tekstura · 120 g", tex: "art", boje: [
       ["Bela", "#efe9dc", "No 67"], ["Crvena", "#a81c24", "No 69"], ["Tamnocrvena", "#7d1220", "No 70"],
       ["Braon", "#44311f", "No 75"], ["Dimno siva", "#5a585c", "No 76"], ["Crna", "#2b2926", "No 77"],
@@ -71,7 +77,7 @@
     const papir = d => `<path d="${d}" fill="${c}"/><path d="${d}" ${T}/>`;
     const senka = d => `<g filter="url(#${id}s)"><path d="${d}" fill="${c}"/></g>`;
     const ivica = d => `<g filter="url(#${id}i)"><path d="${d}" fill="${c}"/></g>`;
-    const svetlo = d => `<path d="${d}" fill="url(#${id}l)"/>`;
+    const svetlo = d => `<path d="${d}" fill="url(#${id}l)"/>` + (boja.g.sjaj ? `<path d="${d}" fill="url(#${id}p)"/>` : "");
     const rect = (w, h) => `M3 0 H${w - 3} Q${w} 0 ${w} 3 V${h - 3} Q${w} ${h} ${w - 3} ${h} H3 Q0 ${h} 0 ${h - 3} V3 Q0 0 3 0 Z`;
     const linije = (d, sa) => (sa ? `<path d="${d} Z" fill="#000" opacity=".035"/>` : "") +
       `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.2" transform="translate(0 1)"/><path d="${d}" fill="none" stroke="#000" stroke-opacity=".22" stroke-width=".8"/>`;
@@ -131,6 +137,7 @@
       <defs>
         ${t ? `<pattern id="${id}t" patternUnits="userSpaceOnUse" width="${t.w}" height="${t.h}"><image href="${t.src}" width="${t.w}" height="${t.h}" preserveAspectRatio="none"/></pattern>` : ""}
         <linearGradient id="${id}l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+        <linearGradient id="${id}p" x1="0" y1="0" x2="1" y2=".7"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".13"/><stop offset=".6" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
         <filter id="${id}s" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#3a2a22" flood-opacity=".22"/></filter>
         <filter id="${id}i" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000" flood-opacity=".32"/></filter>
       </defs>${body}</svg>`;
@@ -139,7 +146,7 @@
   // kružići boja po grupama; izabrani = naziv boje (ili null)
   function kruzici(izabrani, grupe = GRUPE) {
     return grupe.map(g => `<div class="km-grupa"><div class="km-gl"><b>${g.papir}</b> ${g.opis}</div><div class="km-boje">` +
-      g.boje.map(b => { const n = naziv(g, b); return `<button type="button" class="km-b${n === izabrani ? " on" : ""}" data-km="${n}" title="${b[0]}${b[2] ? " · " + b[2] : ""}" aria-label="${n}" aria-pressed="${n === izabrani}" style="--b:${b[1]}${TEX[g.tex] ? `;background-image:url(${TEX[g.tex].src})` : ""}"></button>`; }).join("") +
+      g.boje.map(b => { const n = naziv(g, b); return `<button type="button" class="km-b${n === izabrani ? " on" : ""}" data-km="${n}" title="${b[0]}${b[2] ? " · " + b[2] : ""}" aria-label="${n}" aria-pressed="${n === izabrani}" style="--b:${b[1]}${TEX[g.tex] ? `;background-image:url(${TEX[g.tex].src})` : g.sjaj ? ";background-image:linear-gradient(135deg,rgba(255,255,255,0) 25%,rgba(255,255,255,.32) 50%,rgba(255,255,255,0) 75%);background-blend-mode:normal;background-size:100% 100%" : ""}"></button>`; }).join("") +
       `</div></div>`).join("");
   }
 

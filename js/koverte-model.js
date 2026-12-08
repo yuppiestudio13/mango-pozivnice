@@ -27,7 +27,7 @@
       ["Plava", "#275ca0"], ["Grašak zelena", "#9dbc5d"], ["Zelena", "#7aaf43"], ["Maslinasta", "#63702c"],
       ["Biserno siva", "#d1d8dc"], ["Svetlo siva", "#b0afab"], ["Gvozdeno siva", "#586068"], ["Crna", "#2d2d2d"]] },
     { id: "plis", papir: "Pliš", opis: "somotska, meka površina · samo klasična 13 × 17 cm, 120 din", tex: "plis", plis: true, boje: [
-      ["Breskva", "#efc594", "Coquillage 23"], ["Stara roze", "#ce8767", "Pink 31"], ["Lila", "#bb9db5", "Mauve 53"], ["Ljubičasta", "#582d71", "Pervenche 55"],
+      ["Bela", "#fffce9", "Fidji 115"], ["Breskva", "#efc594", "Coquillage 23"], ["Stara roze", "#ce8767", "Pink 31"], ["Lila", "#bb9db5", "Mauve 53"], ["Ljubičasta", "#582d71", "Pervenche 55"],
       ["Malina", "#a01c36", "Fushia 51"], ["Crvena", "#c21d22", "Pivoine 48"], ["Tamnocrvena", "#9c1a1d", "Tomate 16"], ["Cigla crvena", "#ad2e1c", "Chine 10"],
       ["Bordo", "#5a1219", "Bordeaux"], ["Limun žuta", "#fcd61c", "Lemon 161"], ["Narandžasta", "#ef5a14", "Orange 163"], ["Rđa", "#86301a", "Rouille 05"],
       ["Tamnobraon", "#572113", "Moka 15"], ["Bež", "#bda588", "Platine 27"], ["Lešnik", "#a6865d", "Uranus 154"], ["Sivobež", "#88785c", "Taupe 09"],

@@ -879,5 +879,5 @@ header nav .dd-menu a.dd-all{margin-top:6px;border-top:1px solid rgba(201,171,11
 section.kv-prvi{padding-top:44px}
 .kv-top{margin-bottom:34px}
 .kv-top .h-xl{color:var(--green);margin:14px 0 12px}
-.kv-top .lead{max-width:640px}
+.kv-top .lead{max-width:none}
 @media(max-width:640px){section.kv-prvi{padding-top:30px}.kv-top{margin-bottom:18px}.kv-top .h-xl{font-size:2.5rem}.kv-top .lead{font-size:.95rem}}

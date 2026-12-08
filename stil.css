@@ -869,9 +869,9 @@ header nav .dd-menu a.dd-all{margin-top:6px;border-top:1px solid rgba(201,171,11
 @media(max-width:899px){
   .km{gap:0}
   .km-stage{position:sticky;top:76px;z-index:5;padding:14px 14px 10px;box-shadow:0 8px 14px -12px rgba(58,42,34,.35)}
-  .km-stage svg{max-height:30vh;width:auto;max-width:100%}
-  .km-ime{font-size:1rem;margin-top:6px}
+  .km-stage svg{max-height:24vh;width:auto;max-width:100%}
+  .km-ime{display:inline-block;vertical-align:middle;font-size:1rem;margin:8px 14px 0 0}
   .km-ime small{display:none}
-  .km-otv{margin-top:8px;padding:8px 16px;font-size:.62rem}
+  .km-otv{vertical-align:middle;margin-top:8px;padding:7px 14px;font-size:.6rem}
   .kk-lista{padding-top:10px}
 }

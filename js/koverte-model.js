@@ -1,12 +1,13 @@
 /* Model koverte: oblici, boje papira i crtanje koverte u izabranoj boji (SVG).
    Koriste ga koverte.html (prikaz) i editor.html (izbor boje u porudžbini).
-   Boje Dalí Bordeaux, svih 7 Artelibris i svih 6 Plike papira su uzete sa naših fotografija uzoraka,
+   Boje Dalí Bordeaux, svih 7 Artelibris, 3 Flora i 6 Plike papira su uzete sa naših fotografija uzoraka,
    ostale sa fotografija proizvođača i prodavca, pa su na ekranu približne. */
 (function () {
   const TEX = {
     filc: { src: "slike/koverte/filc-tekstura.jpg?v=1", w: 240, h: 85 },
     art: { src: "slike/koverte/artelibris-tekstura.jpg?v=1", w: 412, h: 262 },
-    plis: { src: "slike/koverte/plis-tekstura.jpg?v=1", w: 360, h: 280 }
+    plis: { src: "slike/koverte/plis-tekstura.jpg?v=1", w: 360, h: 280 },
+    flora: { src: "slike/koverte/flora-tekstura.jpg?v=2", w: 360, h: 360 }
   };
 
   // [naziv za kupca, hex, (šifra kod dobavljača)]
@@ -20,6 +21,8 @@
       ["Bela", "#efe9dc", "No 67"], ["Crvena", "#a81c24", "No 69"], ["Tamnocrvena", "#7d1220", "No 70"],
       ["Braon", "#44311f", "No 75"], ["Dimno siva", "#5a585c", "No 76"], ["Crna", "#2b2926", "No 77"],
       ["Tamnozelena", "#2a5a44", "No 72"]] },
+    { id: "flora", papir: "Flora", opis: "prirodni papir sa vidljivim biljnim vlaknima · 130 g", tex: "flora", boje: [
+      ["Prirodno siva", "#dcd8cc", "No 51"], ["Slonovača", "#dfd2b2", "No 53"], ["Kraft bež", "#bca97c", "No 54"]] },
     { id: "plike", papir: "Plike", opis: "baršunasto meka, gumirana površina · 140 g", tex: null, boje: [
       ["Braon", "#3b2d26", "No 127"], ["Crvena", "#a8121f", "No 120"], ["Bordo", "#6c1520", "No 121"],
       ["Teget", "#2a2742", "No 124"], ["Tamnozelena", "#1b4639", "No 123"], ["Crna", "#1c1c1c", "No 130"]] },
